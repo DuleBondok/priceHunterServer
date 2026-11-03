@@ -3,6 +3,7 @@ import prisma from "./prismaClient";
 import {
   buildBrandAliasIndex,
   buildStandardizedTokenIndex,
+  candidateStandardizedIds,
   computeMatchScore,
   expandScrapedNameWithBrandAliases,
   extractVolumesNormalized,
@@ -25,6 +26,8 @@ export const MATCHES_ADMIN_DEFAULT_LIMIT = 80;
 /** Score this many unmatched rows (not first-by-id page), then keep the highest-scoring 80. */
 const MATCHES_ADMIN_SCORE_POOL = 800;
 const MAX_MATCH_CANDIDATES = 80;
+/** Fuzzy-rank only token-overlap hits. Full scan of a large main category exceeds the admin proxy timeout. */
+const TOKEN_SHORTLIST = 160;
 
 export type ProductMatchesFilters = {
   standardizedMainCategory?: string;
@@ -266,15 +269,28 @@ function pickCandidateIds(
   spNormById: Map<number, string>,
   spVolsById: Map<number, number[]>,
   brandAliases?: BrandAliasIndex | null,
+  tokenIndex?: ReturnType<typeof buildStandardizedTokenIndex> | null,
 ): number[] {
   if (!allStandardIds.length) return [];
   const scrapedForMatch = expandScrapedNameWithBrandAliases(
     scrapedName,
     brandAliases,
   );
+
+  let ids = allStandardIds;
+  if (tokenIndex && tokenIndex.size) {
+    const fromIndex = candidateStandardizedIds(
+      scrapedForMatch,
+      tokenIndex,
+      allStandardIds,
+    );
+    if (!fromIndex.length) return [];
+    ids = fromIndex.slice(0, TOKEN_SHORTLIST);
+  }
+
   const scrapedNorm = normalizeText(scrapedForMatch);
   const scrapedVols = extractVolumesNormalized(scrapedName);
-  return allStandardIds
+  return ids
     .map((id) => {
       const fuzzy = compareTwoStrings(scrapedNorm, spNormById.get(id) ?? "");
       const spVols = spVolsById.get(id) ?? [];
@@ -296,7 +312,7 @@ function buildMatchesForScrapedRows(
   standards: StandardForMatch[],
   standardsById: Map<number, StandardForMatch>,
   allStandardIds: number[],
-  _tokenIndex: ReturnType<typeof buildStandardizedTokenIndex>,
+  tokenIndex: ReturnType<typeof buildStandardizedTokenIndex>,
   limit: number,
   brandAliases?: BrandAliasIndex | null,
 ): ProductMatchesResult {
@@ -312,6 +328,7 @@ function buildMatchesForScrapedRows(
       spNormById,
       spVolsById,
       brandAliases,
+      tokenIndex,
     );
 
     let bestSp: StandardForMatch | null = null;
