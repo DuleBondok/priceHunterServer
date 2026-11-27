@@ -43,9 +43,8 @@ services:
     plan: standard
     # UTC: 03:00 = 04:00 Belgrade in winter, 05:00 in summer.
     schedule: "0 3 * * *"
-    dockerfilePath: ./Dockerfile
+    dockerfilePath: ./Dockerfile.cron
     dockerContext: .
-    dockerCommand: npx ts-node --transpile-only runScheduledJob.ts
     envVars:
       - key: NODE_ENV
         value: production
