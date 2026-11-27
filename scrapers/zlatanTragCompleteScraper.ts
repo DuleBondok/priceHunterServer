@@ -2,6 +2,7 @@ import axios from "axios";
 import prisma from "../prismaClient";
 import { ProductData, normalizeName, saveProducts } from "../productService";
 import { normalizeDiscountPair } from "../utils/normalizeDiscountPrice";
+import { isOfferEnded } from "../utils/offerEnd";
 import { formatPriceRsd } from "./univerexportPriceUtils";
 import { zlatanTragCategoryFor } from "./zlatanTragCategories";
 import {
@@ -271,15 +272,18 @@ async function saveStorePrices(rows: ZlatanTragRow[], keptNames: Set<string>): P
         price: r.price != null ? formatPriceRsd(r.price) : null,
         priceBeforeDiscount: r.regularPrice,
       });
+      const promoEnded = isOfferEnded(r.offerEndsOn);
+      const priceBeforeDiscount = promoEnded ? null : pair.priceBeforeDiscount;
       return {
         store: STORE_NAME,
         storeCode: String(r.org),
         normalizedName: normalizeName(r.name),
         name: r.name,
         price: pair.price,
-        priceBeforeDiscount: pair.priceBeforeDiscount,
+        priceBeforeDiscount,
         isAvailable: r.available && r.price != null,
-        offerEndsOn: pair.priceBeforeDiscount != null ? r.offerEndsOn : null,
+        offerEndsOn:
+          priceBeforeDiscount != null || promoEnded ? r.offerEndsOn : null,
         lastSeenAt: seenAt,
       };
     });

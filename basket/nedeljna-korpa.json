@@ -1,0 +1,41 @@
+{
+  "slug": "nedeljna-namirnice",
+  "name": "Nedeljna korpa",
+  "nearTieThresholdRsd": 50,
+  "badgeMinDiscountPct": 5,
+  "cities": {
+    "leskovac": { "label": "Leskovac", "dbCity": "Leskovac" },
+    "nis": { "label": "Niš", "dbCity": "Nis" }
+  },
+  "excludePrices": [
+    { "productId": 63, "chain": "Zlatan Trag", "reason": "Meggle 89 din u ZT, a 170-180 u Idei i Maxiju - verovatna greska, proveriti" }
+  ],
+  "slots": [
+    { "key": "mleko", "label": "Mleko 1 l", "qty": 2, "reference": 48,
+      "candidates": [48, 50, 51, 63, 16814, 49, 324, 16651, 17704] },
+    { "key": "kafa", "label": "Kafa 200 g", "qty": 1, "reference": 1551,
+      "candidates": [1551, 1552, 1554, 1555, 1558, 1565, 1567, 1568, 1571] },
+    { "key": "ulje", "label": "Ulje 1 l", "qty": 1, "reference": 4344,
+      "candidates": [4344, 4346, 4351, 4352, 4353, 17772] },
+    { "key": "jogurt", "label": "Jogurt 1 l", "qty": 1, "reference": 255,
+      "candidates": [255, 326, 240, 208, 210, 229, 206, 211, 16531, 17698, 16674] },
+    { "key": "beli-sir", "label": "Beli sir 500 g", "qty": 1, "reference": 607,
+      "candidates": [607, 690, 16323, 16339, 17721] },
+    { "key": "margarin", "label": "Margarin 250 g", "qty": 1, "reference": 924,
+      "candidates": [924, 922, 923, 931, 940] },
+    { "key": "jaja", "label": "Jaja 10 kom", "qty": 1, "reference": "avgCandidates",
+      "candidates": [16809, 16359, 189, 286, 194, 187, 177, 186, 175, 16534, 203] },
+    { "key": "pavlaka", "label": "Kisela pavlaka 20% 400 g", "qty": 1, "reference": 451,
+      "candidates": [451, 462, 450, 16572, 16698, 469, 472, 17706] },
+    { "key": "brasno", "label": "Brašno T-400/T-500 1 kg", "qty": 1, "reference": 4076,
+      "candidates": [4076, 4077, 4079, 4084, 4088, 4089, 4095, 4097, 4101, 17235, 17237] },
+    { "key": "plazma", "label": "Plazma 300 g", "qty": 1, "reference": 8957,
+      "candidates": [8957] },
+    { "key": "coca-cola", "label": "Coca-Cola 2 l", "qty": 1, "reference": 2355,
+      "candidates": [2355] },
+    { "key": "testenina", "label": "Barilla testenina 500 g", "qty": 1, "reference": 4859,
+      "candidates": [4859, 4869, 4870, 4913, 4917, 4953] },
+    { "key": "paradajz", "label": "Pasirani paradajz 500 g", "qty": 1, "reference": 5103,
+      "candidates": [5103, 5125, 5105, 5102, 5133, 5147, 17742] }
+  ]
+}

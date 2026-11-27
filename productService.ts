@@ -12,6 +12,7 @@ import {
   purgeBlockedListingsForStores,
 } from "./blockedProduct";
 import { normalizeDiscountPair } from "./utils/normalizeDiscountPrice";
+import { isOfferEnded } from "./utils/offerEnd";
 import { ideaProductIdFromImage } from "./utils/ideaProductId";
 
 export type ProductData = {
@@ -108,6 +109,13 @@ function productKey(normalizedName: string, store: string): string {
   return `${normalizedName}-${store}`;
 }
 
+/** Partner catalog. Scrapers never see these rows, and they stay available. */
+const ALWAYS_AVAILABLE_STORES = new Set(["mlekara lazar"]);
+
+function isAlwaysAvailableStore(store: string | null | undefined): boolean {
+  return ALWAYS_AVAILABLE_STORES.has(String(store ?? "").trim().toLowerCase());
+}
+
 function countsAsPricedOffer(
   price: string | null | undefined,
   isAvailable: boolean,
@@ -128,6 +136,7 @@ async function runInBatches<T>(
 /**
  * Bulk hide products not seen for {@link AVAILABILITY_GRACE_DAYS}+ days.
  * Call once after a full store scrape finishes.
+ * Mlekara Lazar is a partner catalog, not a scraped chain, so it stays available.
  */
 export async function applyProductAvailabilityCleanup(): Promise<number> {
   const cutoff = new Date();
@@ -138,6 +147,7 @@ export async function applyProductAvailabilityCleanup(): Promise<number> {
       lastSeenAt: { lt: cutoff },
       isAvailable: true,
       flaggedForReview: false,
+      NOT: { store: { equals: "Mlekara Lazar", mode: "insensitive" } },
     },
     data: { isAvailable: false },
   });
@@ -532,11 +542,14 @@ export async function saveProducts(
       priceBeforeDiscount: raw.priceBeforeDiscount ?? null,
       requiresLoyaltyCard: raw.requiresLoyaltyCard,
     });
+    // End date before today is not an akcija. Keep the price the store sends now.
+    const promoEnded = isOfferEnded(raw.offerEndsOn);
     const p: ProductData = {
       ...raw,
       price: normalizedPrices.price,
-      priceBeforeDiscount: normalizedPrices.priceBeforeDiscount,
+      priceBeforeDiscount: promoEnded ? null : normalizedPrices.priceBeforeDiscount,
     };
+    if (isAlwaysAvailableStore(p.store)) continue;
     const normalizedName = normalizeName(p.name);
     const key = productKey(normalizedName, p.store);
     if (blockedKeys.has(key)) {
@@ -685,6 +698,7 @@ export async function saveProducts(
 
       for (const existing of existingProducts) {
         if (existing.store !== store) continue;
+        if (isAlwaysAvailableStore(existing.store)) continue;
         if (!existing.normalizedName) continue;
         if (existing.flaggedForReview) continue;
         if (seenProductIds.has(existing.id)) continue;

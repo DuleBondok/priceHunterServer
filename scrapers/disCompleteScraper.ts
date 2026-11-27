@@ -155,9 +155,54 @@ async function waitForProductsStable(page: Page): Promise<boolean> {
   return true;
 }
 
-async function applyCategory(page: Page, code: string): Promise<void> {
+/**
+ * Select a category in the DIS search UI.
+ * Returns false when DIS's Articles API/UI yields no cards (common when their
+ * catalog index is empty for that categoryCode — do not hard-crash the run).
+ */
+async function applyCategory(page: Page, code: string): Promise<boolean> {
   await page.waitForSelector("select", { timeout: 20000 });
+
+  const articlesResponsePromise = page
+    .waitForResponse(
+      (res) => {
+        if (!res.ok()) return false;
+        const url = res.url();
+        return (
+          /\/api\/Dis\/Articles\?/i.test(url) &&
+          url.includes(`categoryCode=${encodeURIComponent(code)}`)
+        );
+      },
+      { timeout: 20000 },
+    )
+    .catch(() => null);
+
   await page.select("select", code);
+
+  const articlesRes = await articlesResponsePromise;
+  if (articlesRes) {
+    try {
+      const payload = (await articlesRes.json()) as {
+        totalCount?: number;
+        data?: unknown[];
+      };
+      const total =
+        typeof payload.totalCount === "number"
+          ? payload.totalCount
+          : Array.isArray(payload.data)
+            ? payload.data.length
+            : -1;
+      if (total === 0) {
+        console.warn(
+          `[DIS] Articles API returned 0 rows for categoryCode=${code} (DIS catalog index empty for this code).`,
+        );
+        return false;
+      }
+    } catch {
+      // Fall through to DOM wait.
+    }
+  }
+
   await page.waitForFunction(
     () => {
       const loading = document.querySelector(
@@ -169,7 +214,49 @@ async function applyCategory(page: Page, code: string): Promise<void> {
   );
   const ready = await waitForProducts(page);
   if (!ready) {
-    throw new Error(`[DIS] No product cards after selecting category ${code}`);
+    console.warn(`[DIS] No product cards after selecting category ${code}`);
+    return false;
+  }
+  return true;
+}
+
+async function fetchDisArticlesTotal(
+  categoryCode?: string,
+): Promise<number> {
+  const url = new URL("https://www.dis.rs/api/Dis/Articles");
+  url.searchParams.set("query", "");
+  url.searchParams.set("page", "1");
+  url.searchParams.set("perPage", "15");
+  if (categoryCode) url.searchParams.set("categoryCode", categoryCode);
+  const res = await fetch(url, {
+    headers: {
+      Accept: "application/json",
+      Referer: DIS_SEARCH_URL,
+    },
+  });
+  if (!res.ok) {
+    throw new Error(`[DIS] Articles health HTTP ${res.status}`);
+  }
+  const json = (await res.json()) as { totalCount?: number };
+  return typeof json.totalCount === "number" ? json.totalCount : 0;
+}
+
+/** Quick probe: DIS currently only serves a tiny featured set; category filters often return []. */
+async function assertDisCatalogReachable(): Promise<void> {
+  const [c1, featured] = await Promise.all([
+    fetchDisArticlesTotal("C1"),
+    fetchDisArticlesTotal(),
+  ]);
+  if (c1 === 0 && featured > 0) {
+    console.warn(
+      `[DIS] Catalog health: featured=${featured} but categoryCode=C1 → 0. ` +
+        `DIS backend is not returning category listings right now; scrape will skip empty categories.`,
+    );
+  }
+  if (featured === 0 && c1 === 0) {
+    throw new Error(
+      "[DIS] Articles API returned no products (featured and C1 empty). Site catalog looks down.",
+    );
   }
 }
 
@@ -387,7 +474,13 @@ async function scrapeDisCategory(
       timeout: 60000,
     });
 
-    await applyCategory(page, categoryEntry.code);
+    const categoryReady = await applyCategory(page, categoryEntry.code);
+    if (!categoryReady) {
+      console.warn(
+        `[DIS] ${categoryEntry.code} (${categoryEntry.label}): skipping — no products from DIS for this category.`,
+      );
+      return [];
+    }
 
     let pageNum = 1;
     while (pageNum <= maxPages) {
@@ -448,6 +541,8 @@ export async function scrapeDisCompleteProducts(): Promise<ProductData[]> {
   const allProducts: ProductData[] = [];
 
   try {
+    await assertDisCatalogReachable();
+
     for (const category of DIS_COMPLETE_CATEGORIES) {
       const categoryProducts = await scrapeDisCategory(browser, category);
       allProducts.push(...categoryProducts);
@@ -457,6 +552,12 @@ export async function scrapeDisCompleteProducts(): Promise<ProductData[]> {
     }
 
     console.log(`[DIS] Total collected: ${allProducts.length}`);
+    if (allProducts.length === 0) {
+      throw new Error(
+        "[DIS] Collected 0 products across all categories. " +
+          "DIS /api/Dis/Articles?categoryCode=… is returning empty (site catalog broken or changed).",
+      );
+    }
     await saveProducts(allProducts, {
       clearMissingForStore: true,
       clearMissingOnlyForCategories: [

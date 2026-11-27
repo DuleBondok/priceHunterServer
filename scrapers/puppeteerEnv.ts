@@ -28,6 +28,8 @@ export function ensurePuppeteerCacheDir(): string {
 export function scraperProcessEnv(): NodeJS.ProcessEnv {
   const env = { ...process.env };
   env.PUPPETEER_CACHE_DIR = PUPPETEER_CACHE_DIR;
+  // Children skip TypeScript type-checking (like `npm start`): much less RAM and faster start.
+  if (!env.TS_NODE_TRANSPILE_ONLY) env.TS_NODE_TRANSPILE_ONLY = "true";
   // Keep child Node heaps smaller so parent API + Chrome fit on Render.
   if (!env.NODE_OPTIONS?.includes("max-old-space-size")) {
     env.NODE_OPTIONS = [env.NODE_OPTIONS, "--max-old-space-size=512"]

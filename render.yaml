@@ -11,6 +11,9 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      # Daily scrape runs in the pricely-daily-scrape cron job below, not here.
+      - key: SCRAPE_SCHEDULE
+        value: "off"
       - key: ADMIN_API_TOKEN
         sync: false
       - key: DATABASE_URL
@@ -30,4 +33,25 @@ services:
       - key: CF_IMAGES_TOKEN
         sync: false
       - key: CF_IMAGES_HASH
+        sync: false
+
+  # Daily: all scrapers -> home shelves -> weekly basket, then the process exits.
+  # Billed only while it runs (~1 h/day). 2 GB RAM: Chromium does not fit in 512 MB.
+  - type: cron
+    name: pricely-daily-scrape
+    runtime: docker
+    plan: standard
+    # UTC: 03:00 = 04:00 Belgrade in winter, 05:00 in summer.
+    schedule: "0 3 * * *"
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: npx ts-node --transpile-only runScheduledJob.ts
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TS_NODE_TRANSPILE_ONLY
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_DATABASE_URL
         sync: false

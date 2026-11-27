@@ -89,7 +89,10 @@ export async function getStoreAvailability(opts: {
         productId: product.id,
         productName: loc?.name ?? product.name,
         price: loc?.price ?? null,
-        priceBeforeDiscount: loc?.priceBeforeDiscount ?? null,
+        priceBeforeDiscount:
+          loc?.priceBeforeDiscount != null
+            ? loc.priceBeforeDiscount.toString()
+            : null,
         isAvailable: loc ? loc.isAvailable : null,
         offerEndsOn: loc?.offerEndsOn ?? null,
         lastSeenAt: loc?.lastSeenAt ?? null,

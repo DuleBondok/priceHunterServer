@@ -718,6 +718,13 @@ export function initScrapeSchedule(): void {
   if (scheduledInitialized) return;
   scheduledInitialized = true;
 
+  // Daily scrape runs as a Render Cron Job (runScheduledJob.ts). Set SCRAPE_SCHEDULE=off on
+  // pricely-ops and in local .env so the same run never starts twice at 05:00.
+  if ((process.env.SCRAPE_SCHEDULE ?? "").trim().toLowerCase() === "off") {
+    console.log("[SCRAPE_SCHEDULER] Disabled (SCRAPE_SCHEDULE=off) - daily run is the Render cron job");
+    return;
+  }
+
   const expression = "0 5 * * *";
   const timezone = "Europe/Belgrade";
 
