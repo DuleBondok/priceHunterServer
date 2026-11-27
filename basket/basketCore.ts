@@ -102,6 +102,7 @@ export type BasketItem = {
   label: string;
   productId: number;
   name: string | null;
+  image: string | null;
   qty: number;
   price: number;
   lineTotal: number;
@@ -122,6 +123,7 @@ export function computeCityBasket(
   index: PriceIndex,
   chains: string[],
   names: Map<number, string> = new Map(),
+  images: Map<number, string | null> = new Map(),
 ) {
   const badgeMin = config.badgeMinDiscountPct ?? 5;
   const priceOf = (id: number, chain: string) => index.get(id)?.get(chain) ?? null;
@@ -145,6 +147,7 @@ export function computeCityBasket(
         label: slot.label,
         productId: best.id,
         name: names.get(best.id) ?? null,
+        image: images.get(best.id) ?? null,
         qty: slot.qty,
         price: best.p.price,
         lineTotal: round2(best.p.price * slot.qty),

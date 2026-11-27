@@ -2,7 +2,7 @@
  * Jednokratni dnevni posao za Render Cron Job (ili rucno):
  *   1. svi complete scraperi, jedan za drugim (isto kao "Run now" u adminu)
  *   2. police na pocetnoj (HomeShelfSnapshot) - radi runAllCompleteScrapers na kraju
- *   3. nedeljna korpa - za sada samo racuna i ispisuje u log (bez upisa u bazu)
+ *   3. nedeljna korpa - racuna, ispisuje u log i upisuje u BasketSnapshot (aplikacija je cita)
  * Posle toga se proces gasi, pa Render naplacuje samo vreme rada.
  *
  *   npx ts-node --transpile-only runScheduledJob.ts
@@ -36,7 +36,7 @@ async function main(): Promise<number> {
   }
 
   try {
-    await runBasketReport();
+    await runBasketReport({ write: true });
   } catch (err) {
     console.error("[CRON] Basket failed:", err instanceof Error ? err.message : err);
   }
