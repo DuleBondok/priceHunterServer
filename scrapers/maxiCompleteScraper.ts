@@ -1,4 +1,4 @@
-import { Page } from "puppeteer";
+import { Browser, Page } from "puppeteer";
 import { launchBrowser } from "./puppeteerBrowser";
 import { saveProducts, ProductData } from "../productService";
 import { parseIdeaStaraCijenaRsd } from "./ideaStaraCijenaParse";
@@ -352,9 +352,21 @@ async function loadListingPage(
   return [];
 }
 
+/** Current tab + a way to replace it when Chrome stops answering (e.g. Runtime.callFunctionOn timed out). */
+type PageHolder = { page: Page; reopen: () => Promise<void> };
+
+async function openScrapePage(browser: Browser): Promise<Page> {
+  const page = await browser.newPage();
+  page.setDefaultNavigationTimeout(90_000);
+  await enableFastAssetBlocking(page);
+  return page;
+}
+
+const errMessage = (err: unknown) => (err instanceof Error ? err.message : String(err));
+
 // 🔹 Scrape ONE category using an existing page (no new tab per category).
 async function scrapeCategory(
-  page: Page,
+  holder: PageHolder,
   baseUrl: string,
   category: string,
 ): Promise<ProductData[]> {
@@ -365,7 +377,17 @@ async function scrapeCategory(
     const url = `${baseUrl}${currentPage}`;
     console.log(`Scraping ${category} - page ${currentPage}`);
 
-    const items = await loadListingPage(page, url, category, currentPage);
+    let items: ProductData[];
+    try {
+      items = await loadListingPage(holder.page, url, category, currentPage);
+    } catch (err) {
+      // One hung page must not throw away the whole Maxi run: new tab, retry this page once.
+      console.warn(
+        `${category}: page ${currentPage} failed (${errMessage(err)}), reopening tab and retrying once…`,
+      );
+      await holder.reopen();
+      items = await loadListingPage(holder.page, url, category, currentPage);
+    }
 
     if (items.length === 0) {
       break;
@@ -395,34 +417,60 @@ async function scrapeMaxi(): Promise<ProductData[]> {
   const browser = await launchBrowser();
 
   const allResults: ProductData[] = [];
+  const failedCategories = new Set<string>();
+  const failedUrls: string[] = [];
 
   try {
-    const page = await browser.newPage();
-    page.setDefaultNavigationTimeout(90_000);
-    await enableFastAssetBlocking(page);
+    const holder: PageHolder = {
+      page: await openScrapePage(browser),
+      reopen: async () => {
+        await holder.page.close().catch(() => {});
+        holder.page = await openScrapePage(browser);
+      },
+    };
 
     for (const cat of CATEGORY_URLS) {
-      const rows = await scrapeCategory(page, cat.url, cat.category);
-      rows.forEach((item) => allResults.push(item));
+      try {
+        const rows = await scrapeCategory(holder, cat.url, cat.category);
+        rows.forEach((item) => allResults.push(item));
+      } catch (err) {
+        // Skip this listing, keep the rest. Its category is NOT cleared below, so its
+        // products keep yesterday's prices instead of being marked missing.
+        console.error(`${cat.category}: skipped after retry (${errMessage(err)}) — ${cat.url}`);
+        failedCategories.add(cat.category);
+        failedUrls.push(cat.url);
+        await holder.reopen().catch(() => {});
+      }
     }
 
-    await page.close().catch(() => {});
+    await holder.page.close().catch(() => {});
 
     console.log(`Total products collected: ${allResults.length}`);
+    if (allResults.length === 0) {
+      throw new Error("No products collected from any category");
+    }
 
+    const categoriesToClear = [...new Set(CATEGORY_URLS.map((c) => c.category))].filter(
+      (c) => !failedCategories.has(c),
+    );
     await saveProducts(allResults, {
       clearMissingForStore: true,
-      clearMissingOnlyForCategories: [
-        ...new Set(CATEGORY_URLS.map((c) => c.category)),
-      ],
+      clearMissingOnlyForCategories: categoriesToClear,
     });
 
     await browser.close();
+
+    if (failedUrls.length > 0) {
+      // Products are saved; exit non-zero so the admin shows Maxi as a problem to look at.
+      throw new Error(
+        `Saved ${allResults.length} products, but ${failedUrls.length} listing(s) failed (categories: ${[...failedCategories].join(", ")})`,
+      );
+    }
     return allResults;
   } catch (error: any) {
     console.error("Scraping error:", error.message);
-    await browser.close();
-    throw new Error("Failed to scrape data");
+    await browser.close().catch(() => {});
+    throw new Error(`Failed to scrape data: ${error.message}`);
   }
 }
 
