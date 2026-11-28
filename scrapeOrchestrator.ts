@@ -182,6 +182,56 @@ function extractErrorFromLogs(logs: string[]): string | undefined {
   return last.length > 400 ? `${last.slice(0, 397)}...` : last;
 }
 
+/**
+ * Hard limit per store. A scraper that hangs (stuck Chrome) is killed so the other stores
+ * still run - otherwise Render stops the whole cron run after 12 h with nothing saved.
+ * Override all with SCRAPE_STEP_TIMEOUT_MIN.
+ */
+const STEP_TIMEOUT_MIN: Record<string, number> = {
+  Idea: 45,
+  Maxi: 70,
+  DIS: 45,
+  Univerexport: 20,
+  AS: 20,
+  "Zlatan Trag": 30,
+};
+
+function stepTimeoutMs(store: ScrapeStore): number {
+  const override = Number(process.env.SCRAPE_STEP_TIMEOUT_MIN);
+  const minutes = Number.isFinite(override) && override > 0 ? override : STEP_TIMEOUT_MIN[store] ?? 45;
+  return minutes * 60_000;
+}
+
+/** Kills the scraper and everything it started (ts-node, Chrome). */
+function killProcessTree(pid: number | undefined): void {
+  if (!pid) return;
+  if (process.platform === "win32") {
+    try {
+      spawn("taskkill", ["/pid", String(pid), "/T", "/F"], { shell: true, stdio: "ignore" });
+    } catch {
+      /* ignore */
+    }
+    return;
+  }
+  try {
+    process.kill(-pid, "SIGKILL"); // whole process group (child spawned detached)
+  } catch {
+    try {
+      process.kill(pid, "SIGKILL");
+    } catch {
+      /* already gone */
+    }
+  }
+  if (process.env.RENDER) {
+    // Puppeteer starts Chrome in its own process group: in the cron container, clean it up too.
+    try {
+      spawn("pkill", ["-9", "-f", "chrom"], { stdio: "ignore" }).on("error", () => undefined);
+    } catch {
+      /* pkill not in image */
+    }
+  }
+}
+
 function runScraperStep(
   store: ScrapeStore,
   command: string,
@@ -196,7 +246,38 @@ function runScraperStep(
       cwd: BACKEND_ROOT,
       shell: process.platform === "win32",
       env: scraperProcessEnv(),
+      // Own process group on Linux, so a timeout can kill the whole tree.
+      detached: process.platform !== "win32",
     });
+
+    let settled = false;
+    let timedOut = false;
+    const timeoutMs = stepTimeoutMs(store);
+    const timeoutMin = Math.round(timeoutMs / 60_000);
+    const finishTimedOut = () => {
+      if (settled) return;
+      settled = true;
+      const finishedAtDate = new Date();
+      resolve({
+        store,
+        startedAt: startedAtDate.toISOString(),
+        finishedAt: finishedAtDate.toISOString(),
+        durationMs: finishedAtDate.getTime() - startedAtDate.getTime(),
+        status: "failed",
+        exitCode: -1,
+        command: [command, ...args].join(" "),
+        logs: trimLogs(logs),
+        errorMessage: `Timed out after ${timeoutMin} min (stopped so the other stores can run)`,
+      });
+    };
+    const timer = setTimeout(() => {
+      timedOut = true;
+      logs.push(`[orchestrator] ${store} stopped after ${timeoutMin} min (timeout)`);
+      console.error(`[SCRAPE] ${store} TIMEOUT after ${timeoutMin} min, killing it`);
+      killProcessTree(child.pid);
+      // If "close" never comes (pipes held open), move on anyway.
+      setTimeout(finishTimedOut, 20_000).unref();
+    }, timeoutMs);
 
     const addLog = (chunk: Buffer) => {
       const text = chunk.toString("utf-8");
@@ -215,6 +296,9 @@ function runScraperStep(
     child.stderr.on("data", addLog);
 
     child.on("error", (err) => {
+      clearTimeout(timer);
+      if (settled) return;
+      settled = true;
       const finishedAtDate = new Date();
       logs.push(`spawn error: ${err.message}`);
       resolve({
@@ -231,6 +315,13 @@ function runScraperStep(
     });
 
     child.on("close", (exitCodeRaw) => {
+      clearTimeout(timer);
+      if (timedOut) {
+        finishTimedOut();
+        return;
+      }
+      if (settled) return;
+      settled = true;
       const finishedAtDate = new Date();
       const exitCode = exitCodeRaw ?? -1;
       const finalInfo = extractFinalInfoFromLogs(logs);

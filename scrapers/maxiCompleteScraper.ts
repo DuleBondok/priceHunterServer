@@ -364,6 +364,22 @@ async function openScrapePage(browser: Browser): Promise<Page> {
 
 const errMessage = (err: unknown) => (err instanceof Error ? err.message : String(err));
 
+/** Puppeteer calls on a hung Chrome can wait forever (page.close, newPage): cap them. */
+function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+  let timer: NodeJS.Timeout | undefined;
+  return Promise.race([
+    promise,
+    new Promise<T>((_, reject) => {
+      timer = setTimeout(() => reject(new Error(`${label} timed out after ${Math.round(ms / 1000)}s`)), ms);
+    }),
+  ]).finally(() => clearTimeout(timer));
+}
+
+/** Stop starting new categories after this; the rest keep yesterday's prices. */
+const MAXI_MAX_MINUTES = Number(process.env.MAXI_MAX_MINUTES || 50);
+/** This many categories in a row failing = Maxi site/Chrome is not working today: stop. */
+const MAX_CONSECUTIVE_CATEGORY_FAILURES = 3;
+
 // 🔹 Scrape ONE category using an existing page (no new tab per category).
 async function scrapeCategory(
   holder: PageHolder,
@@ -413,8 +429,21 @@ async function scrapeCategory(
 }
 
 // 🔹 Main function (runs ALL categories)
+async function closeBrowserHard(b: Browser): Promise<void> {
+  try {
+    await withTimeout(b.close(), 15_000, "browser.close");
+  } catch {
+    try {
+      b.process()?.kill("SIGKILL");
+    } catch {
+      /* already gone */
+    }
+  }
+}
+
 async function scrapeMaxi(): Promise<ProductData[]> {
-  const browser = await launchBrowser();
+  let browser = await launchBrowser();
+  const startedAt = Date.now();
 
   const allResults: ProductData[] = [];
   const failedCategories = new Set<string>();
@@ -422,28 +451,51 @@ async function scrapeMaxi(): Promise<ProductData[]> {
 
   try {
     const holder: PageHolder = {
-      page: await openScrapePage(browser),
+      page: await withTimeout(openScrapePage(browser), 60_000, "open first tab"),
+      // New tab; if Chrome itself is stuck, a whole new browser.
       reopen: async () => {
-        await holder.page.close().catch(() => {});
-        holder.page = await openScrapePage(browser);
+        await withTimeout(holder.page.close(), 10_000, "page.close").catch(() => {});
+        try {
+          holder.page = await withTimeout(openScrapePage(browser), 30_000, "new tab");
+        } catch (err) {
+          console.warn(`Maxi: Chrome not responding (${errMessage(err)}), restarting browser…`);
+          await closeBrowserHard(browser);
+          browser = await launchBrowser();
+          holder.page = await withTimeout(openScrapePage(browser), 60_000, "new tab after restart");
+        }
       },
     };
 
+    let consecutiveFailures = 0;
     for (const cat of CATEGORY_URLS) {
+      const elapsedMin = (Date.now() - startedAt) / 60_000;
+      if (consecutiveFailures >= MAX_CONSECUTIVE_CATEGORY_FAILURES || elapsedMin >= MAXI_MAX_MINUTES) {
+        // Not scraped today: not cleared below, keeps yesterday's prices.
+        failedCategories.add(cat.category);
+        failedUrls.push(cat.url);
+        continue;
+      }
       try {
         const rows = await scrapeCategory(holder, cat.url, cat.category);
         rows.forEach((item) => allResults.push(item));
+        consecutiveFailures = 0;
       } catch (err) {
         // Skip this listing, keep the rest. Its category is NOT cleared below, so its
         // products keep yesterday's prices instead of being marked missing.
         console.error(`${cat.category}: skipped after retry (${errMessage(err)}) — ${cat.url}`);
         failedCategories.add(cat.category);
         failedUrls.push(cat.url);
-        await holder.reopen().catch(() => {});
+        consecutiveFailures += 1;
+        await holder.reopen().catch((e) => console.error(`Maxi: could not reopen (${errMessage(e)})`));
       }
     }
+    if (consecutiveFailures >= MAX_CONSECUTIVE_CATEGORY_FAILURES) {
+      console.error(`Maxi: stopped after ${MAX_CONSECUTIVE_CATEGORY_FAILURES} failed categories in a row`);
+    } else if ((Date.now() - startedAt) / 60_000 >= MAXI_MAX_MINUTES) {
+      console.error(`Maxi: stopped after ${MAXI_MAX_MINUTES} min, remaining categories keep yesterday's prices`);
+    }
 
-    await holder.page.close().catch(() => {});
+    await withTimeout(holder.page.close(), 10_000, "page.close").catch(() => {});
 
     console.log(`Total products collected: ${allResults.length}`);
     if (allResults.length === 0) {
@@ -458,7 +510,7 @@ async function scrapeMaxi(): Promise<ProductData[]> {
       clearMissingOnlyForCategories: categoriesToClear,
     });
 
-    await browser.close();
+    await closeBrowserHard(browser);
 
     if (failedUrls.length > 0) {
       // Products are saved; exit non-zero so the admin shows Maxi as a problem to look at.
@@ -469,7 +521,7 @@ async function scrapeMaxi(): Promise<ProductData[]> {
     return allResults;
   } catch (error: any) {
     console.error("Scraping error:", error.message);
-    await browser.close().catch(() => {});
+    await closeBrowserHard(browser);
     throw new Error(`Failed to scrape data: ${error.message}`);
   }
 }
