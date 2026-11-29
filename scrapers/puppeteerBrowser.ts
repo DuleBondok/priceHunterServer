@@ -23,7 +23,9 @@ const DOCKER_CHROME_ARGS = [
   "--no-first-run",
   "--no-zygote",
   // Lower renderer memory; avoid loading huge tabs in parallel elsewhere.
-  "--js-flags=--max-old-space-size=256",
+  // CHROME_JS_HEAP_MB: raise on bigger machines (Render cron 2 GB: 512). Too small a heap on a
+  // slow CPU makes heavy pages (Maxi) hang in garbage collection -> "Runtime.callFunctionOn timed out".
+  `--js-flags=--max-old-space-size=${Number(process.env.CHROME_JS_HEAP_MB) || 256}`,
 ];
 
 export async function launchBrowser(

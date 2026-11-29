@@ -476,6 +476,9 @@ async function scrapeMaxi(): Promise<ProductData[]> {
         continue;
       }
       try {
+        // Fresh tab per listing: Maxi pages are heavy and one tab reused for ~30 listings
+        // keeps growing until Chrome stops answering (seen on Render, 1 CPU).
+        if (cat !== CATEGORY_URLS[0]) await holder.reopen();
         const rows = await scrapeCategory(holder, cat.url, cat.category);
         rows.forEach((item) => allResults.push(item));
         consecutiveFailures = 0;
