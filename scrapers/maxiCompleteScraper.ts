@@ -352,8 +352,25 @@ async function loadListingPage(
   return [];
 }
 
-/** Current tab + a way to replace it when Chrome stops answering (e.g. Runtime.callFunctionOn timed out). */
-type PageHolder = { page: Page; reopen: () => Promise<void> };
+/**
+ * Current tab + ways to replace it. Once Chrome stops answering (Runtime.callFunctionOn timed out)
+ * a new tab in the same browser hangs too (seen on Render), so a failure restarts the whole browser.
+ */
+type PageHolder = {
+  page: Page;
+  /** Listing pages loaded since the browser was (re)started. */
+  pagesSinceRestart: number;
+  reopen: () => Promise<void>;
+  restart: () => Promise<void>;
+};
+
+/**
+ * Fresh Chrome after this many listing pages. Maxi pages are heavy; on a 1-CPU machine Chrome slows
+ * down page after page until it stops answering (~15 pages in one go on Render).
+ */
+const MAXI_PAGES_PER_BROWSER = Number(process.env.MAXI_PAGES_PER_BROWSER || 8);
+/** Fail a hung DevTools call after this, instead of puppeteer's default 180 s. */
+const MAXI_PROTOCOL_TIMEOUT_MS = 60_000;
 
 async function openScrapePage(browser: Browser): Promise<Page> {
   const page = await browser.newPage();
@@ -393,17 +410,22 @@ async function scrapeCategory(
     const url = `${baseUrl}${currentPage}`;
     console.log(`Scraping ${category} - page ${currentPage}`);
 
+    if (holder.pagesSinceRestart >= MAXI_PAGES_PER_BROWSER) {
+      await holder.restart();
+    }
+
     let items: ProductData[];
     try {
       items = await loadListingPage(holder.page, url, category, currentPage);
     } catch (err) {
-      // One hung page must not throw away the whole Maxi run: new tab, retry this page once.
+      // One hung page must not throw away the whole Maxi run: fresh browser, retry this page once.
       console.warn(
-        `${category}: page ${currentPage} failed (${errMessage(err)}), reopening tab and retrying once…`,
+        `${category}: page ${currentPage} failed (${errMessage(err)}), restarting browser and retrying once…`,
       );
-      await holder.reopen();
+      await holder.restart();
       items = await loadListingPage(holder.page, url, category, currentPage);
     }
+    holder.pagesSinceRestart += 1;
 
     if (items.length === 0) {
       break;
@@ -441,8 +463,10 @@ async function closeBrowserHard(b: Browser): Promise<void> {
   }
 }
 
+const launchMaxiBrowser = () => launchBrowser({ protocolTimeout: MAXI_PROTOCOL_TIMEOUT_MS });
+
 async function scrapeMaxi(): Promise<ProductData[]> {
-  let browser = await launchBrowser();
+  let browser = await launchMaxiBrowser();
   const startedAt = Date.now();
 
   const allResults: ProductData[] = [];
@@ -452,6 +476,7 @@ async function scrapeMaxi(): Promise<ProductData[]> {
   try {
     const holder: PageHolder = {
       page: await withTimeout(openScrapePage(browser), 60_000, "open first tab"),
+      pagesSinceRestart: 0,
       // New tab; if Chrome itself is stuck, a whole new browser.
       reopen: async () => {
         await withTimeout(holder.page.close(), 10_000, "page.close").catch(() => {});
@@ -459,10 +484,15 @@ async function scrapeMaxi(): Promise<ProductData[]> {
           holder.page = await withTimeout(openScrapePage(browser), 30_000, "new tab");
         } catch (err) {
           console.warn(`Maxi: Chrome not responding (${errMessage(err)}), restarting browser…`);
-          await closeBrowserHard(browser);
-          browser = await launchBrowser();
-          holder.page = await withTimeout(openScrapePage(browser), 60_000, "new tab after restart");
+          await holder.restart();
         }
+      },
+      // Whole new Chrome: frees everything the old one piled up.
+      restart: async () => {
+        await closeBrowserHard(browser);
+        browser = await launchMaxiBrowser();
+        holder.page = await withTimeout(openScrapePage(browser), 60_000, "new tab after restart");
+        holder.pagesSinceRestart = 0;
       },
     };
 
@@ -489,7 +519,7 @@ async function scrapeMaxi(): Promise<ProductData[]> {
         failedCategories.add(cat.category);
         failedUrls.push(cat.url);
         consecutiveFailures += 1;
-        await holder.reopen().catch((e) => console.error(`Maxi: could not reopen (${errMessage(e)})`));
+        await holder.restart().catch((e) => console.error(`Maxi: could not restart browser (${errMessage(e)})`));
       }
     }
     if (consecutiveFailures >= MAX_CONSECUTIVE_CATEGORY_FAILURES) {
