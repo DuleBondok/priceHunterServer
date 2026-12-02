@@ -272,6 +272,25 @@ export const IDEA_COMPLETE_LISTINGS: IdeaListingEntry[] = [
   { url: "https://online.idea.rs/#!/categories/60012841/poslastice-za-macke/products?page=1", category: "Pet Care" },
   { url: "https://online.idea.rs/#!/categories/60030488/pribor-i-kozmetika/products?page=1", category: "Pet Care" },
 
+  // Added 2026-12-02: categories that were missing (riblje konzerve, gotova jela, namazi, žitarice, suvo voće, sirevi).
+  { url: "https://online.idea.rs/#!/categories/60016126/tunjevina/products?page=1", category: "Meat & Fish" },
+  { url: "https://online.idea.rs/#!/categories/60016127/sardina-losos-i-ostale-ribe/products?page=1", category: "Meat & Fish" },
+  { url: "https://online.idea.rs/#!/categories/60007801/gotova-jela-i-salate/products?page=1", category: "Meat & Fish" },
+  { url: "https://online.idea.rs/#!/categories/60016242/mesne/products?page=1", category: "Meat & Fish" },
+  { url: "https://online.idea.rs/#!/categories/60016123/mesni-narezak/products?page=1", category: "Meat & Fish" },
+  { url: "https://online.idea.rs/#!/categories/60007793/slatki-namazi/products?page=1", category: "Sweets and Snacks" },
+  { url: "https://online.idea.rs/#!/categories/60007791/cokoladni-napici/products?page=1", category: "Drinks" },
+  { url: "https://online.idea.rs/#!/categories/60007927/suvo-voce/products?page=1", category: "Healthy Food" },
+  { url: "https://online.idea.rs/#!/categories/60014669/slani-namazi/products?page=1", category: "Healthy Food" },
+  { url: "https://online.idea.rs/#!/categories/60025738/ovsene-i-proteinske-kase/products?page=1", category: "Healthy Food" },
+  { url: "https://online.idea.rs/#!/categories/60025740/musli-i-cornflakes/products?page=1", category: "Healthy Food" },
+  { url: "https://online.idea.rs/#!/categories/60025739/granola/products?page=1", category: "Healthy Food" },
+  { url: "https://online.idea.rs/#!/categories/60025741/pahuljice/products?page=1", category: "Healthy Food" },
+  { url: "https://online.idea.rs/#!/categories/60025742/decije-pahuljice/products?page=1", category: "Healthy Food" },
+  { url: "https://online.idea.rs/#!/categories/60032096/palenta/products?page=1", category: "Groceries" },
+  { url: "https://online.idea.rs/#!/categories/60014581/mozzarella/products?page=1", category: "Milk and egg products" },
+  { url: "https://online.idea.rs/#!/categories/60014582/plesnjivi-sir/products?page=1", category: "Milk and egg products" },
+
 
 ];
 
