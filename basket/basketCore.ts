@@ -10,8 +10,34 @@ export type BasketSlot = {
   qty: number;
   /** StandardizedProduct id poznatog brenda, ili "avgCandidates" (prosek svih kandidata). */
   reference: number | "avgCandidates";
-  candidates: number[];
+  /** productId, ili { id, qty } kad se kupuje vise komada tog proizvoda (npr. 6 flasa umesto paketa). */
+  candidates: BasketCandidate[];
+  /** Kolicina po varijanti (npr. broj gostiju); varijanta koja nije navedena koristi qty. */
+  qtyByVariant?: Record<string, number>;
 };
+
+/** Varijanta korpe, npr. "10-20 gostiju". */
+export type BasketVariant = { key: string; label: string; shortLabel?: string; default?: boolean };
+export type BasketEvent = { label: string; labelGenitive?: string; date: string };
+
+export type BasketCandidate = number | { id: number; qty?: number };
+
+/** Ista korpa sa kolicinama izabrane varijante. */
+export function configForVariant(config: BasketConfig, variantKey: string): BasketConfig {
+  return {
+    ...config,
+    slots: config.slots.map((s) => ({ ...s, qty: s.qtyByVariant?.[variantKey] ?? s.qty })),
+  };
+}
+
+export function defaultVariantKey(config: BasketConfig): string | null {
+  const v = config.variants ?? [];
+  return (v.find((x) => x.default) ?? v[0])?.key ?? null;
+}
+
+export const candidateId = (c: BasketCandidate): number => (typeof c === "number" ? c : c.id);
+export const candidateUnits = (c: BasketCandidate): number =>
+  typeof c === "number" ? 1 : Math.max(1, Math.round(c.qty ?? 1));
 
 export type BasketConfig = {
   slug: string;
@@ -19,6 +45,10 @@ export type BasketConfig = {
   nearTieThresholdRsd?: number;
   badgeMinDiscountPct?: number;
   cities: Record<string, { label: string; dbCity: string }>;
+  /** Npr. broj gostiju za slavsku korpu. Bez ovoga korpa ima jednu varijantu. */
+  variants?: BasketVariant[];
+  /** Praznik za odbrojavanje na kartici ("jos 16 dana do Sv. Nikole"). */
+  event?: BasketEvent;
   excludePrices?: Array<{ productId: number; chain: string; reason?: string }>;
   slots: BasketSlot[];
 };
@@ -104,6 +134,8 @@ export type BasketItem = {
   name: string | null;
   image: string | null;
   qty: number;
+  /** Komada izabranog proizvoda po jedinici slota: 1 za paket, 6 za "6 pojedinacnih flasa". */
+  candidateUnits: number;
   price: number;
   lineTotal: number;
   offerEndsOn: string | null;
@@ -133,10 +165,14 @@ export function computeCityBasket(
     const items: BasketItem[] = [];
     const missing: string[] = [];
     for (const slot of config.slots) {
-      let best: { id: number; p: PriceEntry } | null = null;
-      for (const id of slot.candidates) {
+      // Kandidat moze biti pakovanje (1 kom) ili pojedinacni proizvod x N (npr. 6 flasa umesto paketa):
+      // poredi se cena cele kolicine, pa svaki lanac dobija ono sto mu je jeftinije.
+      let best: { id: number; p: PriceEntry; units: number } | null = null;
+      for (const c of slot.candidates) {
+        const id = candidateId(c);
+        const units = candidateUnits(c);
         const p = priceOf(id, chain);
-        if (p && (!best || p.price < best.p.price)) best = { id, p };
+        if (p && (!best || p.price * units < best.p.price * best.units)) best = { id, p, units };
       }
       if (!best) {
         missing.push(slot.label);
@@ -148,9 +184,10 @@ export function computeCityBasket(
         productId: best.id,
         name: names.get(best.id) ?? null,
         image: images.get(best.id) ?? null,
-        qty: slot.qty,
+        qty: slot.qty * best.units,
+        candidateUnits: best.units,
         price: best.p.price,
-        lineTotal: round2(best.p.price * slot.qty),
+        lineTotal: round2(best.p.price * slot.qty * best.units),
         offerEndsOn: best.p.offerEndsOn,
         showBadge: best.p.discountPct >= badgeMin && best.p.offerEndsOn != null,
       });
@@ -166,11 +203,18 @@ export function computeCityBasket(
 
   // Referentna korpa: poznati brendovi po prosecnoj ceni u gradu.
   const reference = config.slots.map((slot) => {
-    const ids = slot.reference === "avgCandidates" ? slot.candidates : [slot.reference];
+    // Referenca se racuna za istu kolicinu kao slot (pojedinacni kandidat x N, paket x 1).
+    const refs: Array<{ id: number; units: number }> =
+      slot.reference === "avgCandidates"
+        ? slot.candidates.map((c) => ({ id: candidateId(c), units: candidateUnits(c) }))
+        : [{
+            id: slot.reference,
+            units: candidateUnits(slot.candidates.find((c) => candidateId(c) === slot.reference) ?? slot.reference),
+          }];
     const prices: number[] = [];
-    for (const id of ids) for (const c of chains) {
-      const p = priceOf(id, c);
-      if (p) prices.push(p.price);
+    for (const r of refs) for (const c of chains) {
+      const p = priceOf(r.id, c);
+      if (p) prices.push(p.price * r.units);
     }
     const avg = prices.length ? prices.reduce((s, v) => s + v, 0) / prices.length : null;
     if (avg == null) warnings.push({ type: "nema-reference", slot: slot.label });
