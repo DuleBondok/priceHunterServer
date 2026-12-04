@@ -9,6 +9,7 @@
     "scrape:idea-complete": "ts-node runIdeaCompleteScrape.ts",
     "cron:daily": "ts-node --transpile-only runScheduledJob.ts",
     "basket:report": "ts-node --transpile-only basket/runBasket.ts",
+    "deals:report": "ts-node --transpile-only deals/runDeals.ts",
     "backfill:dis-old-prices": "ts-node backfillDisPriceBeforeDiscount.ts",
     "block:products": "ts-node scripts/block-products.ts",
     "puppeteer:install": "node scripts/installPuppeteerChrome.js"

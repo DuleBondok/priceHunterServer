@@ -1,0 +1,99 @@
+{
+  "_doc": "Moje akcije: pravila za dnevni proracun (deals/runDeals.ts). Menjas ovaj fajl, ne kod.",
+  "cities": ["nis", "leskovac"],
+  "excludeChains": ["Mlekara Lazar", "Tekijanka", "Spin"],
+  "maxItems": 20,
+  "homeItems": 5,
+  "snapshotKeepDays": 30,
+  "fatigueDays": 3,
+  "fatiguePenalty": 12,
+
+  "excludeMidCategories": ["Piva", "Vina", "Žestoka pića", "Alkoholna pića", "Cigarete"],
+
+  "thresholds": {
+    "ownMinSaveRsd": 25,
+    "categoryMinSaveRsd": 50,
+    "minSavePct": 0.2,
+    "smallMinSavePct": 0.15,
+    "ownCheapMinPct": 0.08,
+    "categoryCheapMinPct": 0.12,
+    "categoryCheapMinChains": 3,
+    "dealMinPct": 0.08,
+    "otherStoreMinSaveRsd": 100,
+    "maxSmall": 2,
+    "maxPerMidCategory": 2,
+    "maxOtherStore": 1,
+    "smallNotInTop": 3,
+    "habitSlotWithin": 4
+  },
+
+  "weights": {
+    "ownDeal": 100,
+    "ownCheap": 90,
+    "brand": 60,
+    "category": 40,
+    "perCategoryPurchase": 3,
+    "boughtSubCategory": 8,
+    "filler": 10,
+    "fillerFood": 15,
+    "popularPerBuyer": 4,
+    "popularDeal": 20,
+    "popularCheap": 15,
+    "mainStore": 50,
+    "otherOwnStore": 30,
+    "valuePct": 30,
+    "valueRsdDivisor": 8,
+    "valueRsdCap": 25,
+    "due": 20,
+    "dueCap": 1.5,
+    "dueUnknown": 0.6,
+    "jitter": 8,
+    "small": -10
+  },
+
+  "signalWeights": { "receipt": 3, "list": 1, "favourite": 1 },
+  "listMinProducts": 5,
+  "listMinWeeks": 2,
+  "favouriteMinCount": 2,
+
+  "smallSubCategories": [
+    "zvake", "žvake", "lizalice", "bombone", "gumene bombone", "čokoladice i stanglice", "cokoladice i stanglice",
+    "šećer kristal", "šećer u prahu", "vanilin šećer", "kuhinjska so", "morska so", "alkoholno sirće",
+    "jabukovo sirće", "kvasac", "puding u kesici", "supa", "instant supe", "začini", "dodaci za torte i kolače"
+  ],
+
+  "cycles": [
+    ["mleko", 5], ["hleb", 3], ["peciv", 3], ["jogurt", 6], ["kiselo mleko", 6], ["jaja", 8],
+    ["kafa", 12], ["kafe", 12], ["čokolad", 10], ["cokolad", 10], ["cips", 10], ["čips", 10], ["keks", 10],
+    ["napolitank", 10], ["biskvit", 10], ["hrana za mačke", 12], ["hrana za pse", 12], ["sok", 10], ["voda", 7],
+    ["sir", 10], ["kajmak", 10], ["salama", 8], ["pecenica", 8], ["pečenica", 8], ["viršle", 8], ["pašteta", 12],
+    ["pasteta", 12], ["maslac", 14], ["margarin", 14], ["ulje", 28], ["šećer", 35], ["brašno", 35], ["supa", 28],
+    ["so", 60], ["sirće", 45], ["kvasac", 30], ["deterdž", 35], ["omekšiv", 35], ["kapsule za mašinsko", 35],
+    ["toalet", 21], ["pelene", 14], ["kašic", 7], ["maramic", 14]
+  ],
+  "defaultCycleDays": 21,
+  "justBoughtFraction": 0.3,
+
+  "fillerSubCategories": [
+    "dugotrajno mleko", "sveže mleko", "rezani hleb", "kokošija jaja", "suncokretovo ulje", "tradicionalna kafa",
+    "jogurt", "beli sir", "tvrdi i polutvrdi sir", "maslac", "šećer kristal", "toalet papir", "praškasti deterdženti",
+    "tečni deterdženti za veš", "omekšivači za veš", "deterdžent za ručno pranje sudova", "kiselo mleko", "pavlaka",
+    "salama", "viršle i parizeri", "pileća pašteta", "testenine", "brašno"
+  ],
+  "nonFoodKeywords": ["deterd", "omekš", "toalet"],
+
+  "traits": [
+    { "key": "buys_cat_food", "label": "Ima mačku", "mids": ["Hrana za mačke"], "identity": true },
+    { "key": "buys_dog_food", "label": "Ima psa", "mids": ["Hrana za pse"], "identity": true },
+    { "key": "buys_baby_products", "label": "Kupuje za bebu/dete", "mids": ["Pelene", "Kašice za decu", "Sokovi za bebe"], "identity": true },
+    { "key": "coffee", "label": "Pije kafu", "mids": ["Kafa"], "valueFromSub": true },
+    { "key": "bakes", "label": "Peče kod kuće", "mids": ["Priprema kolača i torti", "Brašno"] },
+    { "key": "snacks_sweets", "label": "Voli grickalice i slatko", "mids": ["Grickalice", "Čokoladni proizvodi", "Bombone, žvake i lizalice", "Keks"] },
+    { "key": "laundry_softener", "label": "Pere veš sa omekšivačem", "mids": ["Omekšivači za veš"], "identity": true },
+    { "key": "laundry_form", "label": "Deterdžent za veš", "mids": ["Deterdženti za veš"], "identity": true, "valueFromSub": true },
+    { "key": "cleaning", "label": "Čisti kuću", "mids": ["Sredstva za čišćenje", "Deterdženti za sudove"] },
+    { "key": "breakfast_cereal", "label": "Doručkuje kaše i pahuljice", "mids": ["Ovsene kaše", "Pahuljice i musli"], "identity": true },
+    { "key": "dairy", "label": "Mlečni proizvodi", "mids": ["Mleko", "Kiselo - mlečni proizvodi", "Sir", "Maslac", "Namazi"] },
+    { "key": "deli_meat", "label": "Mesne prerađevine", "mids": ["Salama", "Viršle i parizeri", "Slajs pakovanja", "Paštete i mesne konzerve"] }
+  ]
+}

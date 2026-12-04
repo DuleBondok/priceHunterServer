@@ -54,3 +54,8 @@ services:
         sync: false
       - key: DIRECT_DATABASE_URL
         sync: false
+      # Moje akcije (deals/runDeals.ts) reads lists and favourites from Supabase.
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

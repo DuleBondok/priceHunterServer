@@ -3,6 +3,7 @@
  *   1. svi complete scraperi, jedan za drugim (isto kao "Run now" u adminu)
  *   2. police na pocetnoj (HomeShelfSnapshot) - radi runAllCompleteScrapers na kraju
  *   3. korpe (nedeljna, slavska) - racuna, ispisuje u log i upisuje u BasketSnapshot (aplikacija ih cita)
+ *   4. Moje akcije - profil, navike i preporuke za svakog korisnika (deals/runDeals.ts)
  * Posle toga se proces gasi, pa Render naplacuje samo vreme rada.
  *
  *   npx ts-node --transpile-only runScheduledJob.ts
@@ -13,6 +14,7 @@ import "./scrapers/puppeteerEnv";
 import prisma from "./prismaClient";
 import { resolveScrapeStores, runAllCompleteScrapers } from "./scrapeOrchestrator";
 import { runBasketReport } from "./basket/runBasket";
+import { runDealsReport } from "./deals/runDeals";
 
 async function main(): Promise<number> {
   const startedAt = Date.now();
@@ -39,6 +41,12 @@ async function main(): Promise<number> {
     await runBasketReport({ write: true });
   } catch (err) {
     console.error("[CRON] Basket failed:", err instanceof Error ? err.message : err);
+  }
+
+  try {
+    await runDealsReport({ write: true });
+  } catch (err) {
+    console.error("[CRON] Moje akcije failed:", err instanceof Error ? err.message : err);
   }
 
   console.log(`[CRON] Done in ${((Date.now() - startedAt) / 60000).toFixed(1)} min`);

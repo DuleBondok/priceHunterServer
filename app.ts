@@ -58,6 +58,7 @@ import {
   runAllCompleteScrapers,
 } from "./scrapeOrchestrator";
 import { getHomeShelvesForServe } from "./homeShelves";
+import { registerDealsAdminRoutes } from "./deals/adminDeals";
 import { getStoreAvailability } from "./storeAvailability";
 import {
   assertAdminAuthConfigured,
@@ -230,6 +231,9 @@ app.use("/matches", requireAdmin);
 app.use("/confirm-match", requireAdmin);
 app.use("/new-product-matches", requireAdmin);
 app.use("/confirm-new-product-match", requireAdmin);
+
+// Moje akcije: kupci, navike i dnevne preporuke (citanje onoga sto upisuje cron)
+registerDealsAdminRoutes(app, prisma);
 
 app.get("/", (req: Request, res: Response) => {
   res.send("Backend is running!");
