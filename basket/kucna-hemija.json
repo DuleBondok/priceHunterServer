@@ -1,0 +1,143 @@
+{
+  "slug": "kucna-hemija",
+  "name": "Kućna hemija",
+  "nearTieThresholdRsd": 50,
+  "badgeMinDiscountPct": 5,
+  "cities": {
+    "leskovac": {
+      "label": "Leskovac",
+      "dbCity": "Leskovac"
+    },
+    "nis": {
+      "label": "Niš",
+      "dbCity": "Nis"
+    }
+  },
+  "excludePrices": [],
+  "slots": [
+    {
+      "key": "deterdzent",
+      "label": "Deterdžent za veš (60 pranja)",
+      "qty": 1,
+      "reference": 13675,
+      "candidates": [
+        13675,
+        13704,
+        {
+          "id": 13680,
+          "qty": 2
+        },
+        {
+          "id": 13740,
+          "qty": 2
+        },
+        {
+          "id": 13695,
+          "qty": 2
+        },
+        {
+          "id": 13752,
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "key": "omeksivac",
+      "label": "Omekšivač 1,5–1,6 l",
+      "qty": 1,
+      "reference": 14043,
+      "candidates": [
+        14043,
+        14033,
+        14022,
+        14020
+      ]
+    },
+    {
+      "key": "sudovi",
+      "label": "Deterdžent za sudove 450 ml",
+      "qty": 1,
+      "reference": 14196,
+      "candidates": [
+        14196,
+        14197,
+        14208
+      ]
+    },
+    {
+      "key": "toalet-papir",
+      "label": "Toalet papir, 10 rolni",
+      "qty": 1,
+      "reference": 13094,
+      "candidates": [
+        13094,
+        13098,
+        13097,
+        13096,
+        13116,
+        13102,
+        13104,
+        13138,
+        13126,
+        13121
+      ]
+    },
+    {
+      "key": "wc",
+      "label": "WC sredstvo 700–750 ml",
+      "qty": 1,
+      "reference": 14447,
+      "candidates": [
+        14447,
+        14450,
+        14457,
+        14444,
+        14451,
+        14461,
+        14507,
+        14466,
+        14452
+      ]
+    },
+    {
+      "key": "staklo",
+      "label": "Sredstvo za staklo 650–750 ml",
+      "qty": 1,
+      "reference": 14564,
+      "candidates": [
+        14564,
+        14570,
+        14587,
+        14576,
+        14578,
+        14582,
+        17924,
+        17923,
+        17920,
+        17921
+      ]
+    },
+    {
+      "key": "kese",
+      "label": "Kese za smeće 35 l, 30 kom",
+      "qty": 1,
+      "reference": 15122,
+      "candidates": [
+        15122,
+        15130,
+        17906
+      ]
+    },
+    {
+      "key": "sundjeri",
+      "label": "Sunđeri za sudove, 4 kom",
+      "qty": 1,
+      "reference": 15090,
+      "candidates": [
+        15090,
+        15104,
+        17917
+      ]
+    }
+  ]
+}

@@ -15,6 +15,7 @@
 import prisma from "../prismaClient";
 import nedeljnaConfig from "./nedeljna-korpa.json";
 import slavskaConfig from "./slavska-korpa.json";
+import hemijaConfig from "./kucna-hemija.json";
 import {
   buildPriceIndex,
   candidateId,
@@ -32,6 +33,7 @@ import {
 export const BASKET_CONFIGS: BasketConfig[] = [
   nedeljnaConfig as unknown as BasketConfig,
   slavskaConfig as unknown as BasketConfig,
+  hemijaConfig as unknown as BasketConfig,
 ];
 
 const rsd = (n: number | null | undefined) =>
