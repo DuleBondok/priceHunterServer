@@ -3,6 +3,7 @@
   "cities": ["nis", "leskovac"],
   "excludeChains": ["Mlekara Lazar", "Tekijanka", "Spin"],
   "maxItems": 20,
+  "fillUpTo": 10,
   "homeItems": 5,
   "snapshotKeepDays": 30,
   "fatigueDays": 3,

@@ -9,6 +9,8 @@ export type DealsConfig = {
   cities: string[];
   excludeChains: string[];
   maxItems: number;
+  /** "Često se kupuje" fills the list only up to this many items. */
+  fillUpTo: number;
   homeItems: number;
   snapshotKeepDays: number;
   fatigueDays: number;
@@ -270,8 +272,10 @@ export function buildProfile(user: UserInput, stats: UserStats, cfg: DealsConfig
   const usable = usablePurchases(user.purchases, cfg);
   const listCount = new Set(usable.filter((p) => p.source !== "receipt").map((p) => p.sid)).size;
   const anyList = new Set(user.purchases.filter((p) => p.source !== "receipt").map((p) => p.sid)).size;
+  // Spin receipts do not count as a store, but their recognised lines are real purchases.
+  const receiptItems = usable.some((p) => p.source === "receipt");
   const dataLevel: Profile["dataLevel"] =
-    receipts.length > 0 ? "receipt" : listCount > 0 ? "list" : anyList >= 2 ? "weak" : "none";
+    receipts.length > 0 || receiptItems ? "receipt" : listCount > 0 ? "list" : anyList >= 2 ? "weak" : "none";
   const totals = receipts.map((r) => r.totalRsd).filter((x): x is number => x != null && x > 0);
   const days = new Map<number, number>();
   for (const r of receipts) if (r.at) days.set((r.at.getDay() + 6) % 7, (days.get((r.at.getDay() + 6) % 7) ?? 0) + 1);
@@ -490,6 +494,8 @@ export function rankForUser(
     if (usedSid.has(c.sid) || usedSub.has(c.sub)) continue;
     if ((perMid.get(c.mid ?? "") ?? 0) >= t.maxPerMidCategory) continue;
     if (c.small && smallCount >= t.maxSmall) continue;
+    // "Često se kupuje" only tops the list up to fillUpTo; the rest of "Vidi sve" stays personal.
+    if (c.rank === 3 && pick.length >= cfg.fillUpTo) continue;
     if (main && !mine.has(c.store) && c.rank !== 0) {
       if (otherStore >= t.maxOtherStore || c.ref - c.price < t.otherStoreMinSaveRsd) continue;
       otherStore += 1;
