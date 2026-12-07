@@ -21,7 +21,7 @@ import {
   buildStats,
   computeTraits,
   rankForUser,
-  usablePurchases,
+  normSub,
   type CityContext,
   type DealsConfig,
   type PriceIndex,
@@ -227,17 +227,40 @@ export async function runDealsReport(options: DealsRunOptions = {}) {
     }
   }
 
+  // "Često se kupuje" (new users, and filler for everyone): only what people really bought, from
+  // scanned receipts. Favourites and lists are left out on purpose: in the challenges people added
+  // whatever was on the home screen. Both cities together, so Niš (few receipts) is not empty.
+  const buyersBySid = new Map<number, Set<string>>();
+  const buyersBySub = new Map<string, Set<string>>();
+  for (const row of lineRows) {
+    const sid = Number(row.sid);
+    if (!std.has(sid)) continue;
+    const sub = normSub(sid, std);
+    if (!buyersBySid.has(sid)) buyersBySid.set(sid, new Set());
+    buyersBySid.get(sid)!.add(row.userId);
+    if (sub) {
+      if (!buyersBySub.has(sub)) buyersBySub.set(sub, new Set());
+      buyersBySub.get(sub)!.add(row.userId);
+    }
+  }
+  const receiptPopular = new Map([...buyersBySid].map(([sid, set]) => [sid, set.size] as [number, number]));
+  const receiptPopularSubs = new Map([...buyersBySub].map(([sub, set]) => [sub, set.size] as [string, number]));
+
   const summary: Record<string, { users: number; personal: number; levels: Record<string, number> }> = {};
   for (const city of cities) {
     const chains = new Set(
       storeRows.filter((s) => foldCity(s.city) === city && !cfg.excludeChains.includes(s.chain)).map((s) => s.chain),
     );
     const users = [...inputs.values()].filter((u) => u.city === city);
-    const popular = new Map<number, number>();
-    for (const u of users) {
-      for (const sid of new Set(usablePurchases(u.purchases, cfg).map((p) => p.sid))) popular.set(sid, (popular.get(sid) ?? 0) + 1);
-    }
-    const ctx: CityContext = { city, chains, index, std, byMid: buildCityOffers(index, std, chains, cfg), popular };
+    const ctx: CityContext = {
+      city,
+      chains,
+      index,
+      std,
+      byMid: buildCityOffers(index, std, chains, cfg),
+      popular: receiptPopular,
+      popularSubs: receiptPopularSubs,
+    };
     const cityList = rankForUser(null, ctx, cfg, `city:${city}`, day);
     console.log(`[DEALS] ${city}: lanci ${[...chains].join(", ")}; ${users.length} korisnika; lista za nove: ${cityList.length}`);
 

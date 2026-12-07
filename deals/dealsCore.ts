@@ -85,8 +85,10 @@ export type CityContext = {
   std: Map<number, StdInfo>;
   /** midCategory -> offers worth suggesting in that category (deals and cheapest-in-town). */
   byMid: Map<string, Offer[]>;
-  /** standardizedProductId -> number of distinct users in the city who buy it. */
+  /** standardizedProductId -> number of distinct users who bought it (scanned receipts only). */
   popular: Map<number, number>;
+  /** subcategory -> number of distinct users who bought something in it (scanned receipts only). */
+  popularSubs?: Map<string, number>;
 };
 
 export type UserStats = {
@@ -470,6 +472,17 @@ export function rankForUser(
     if (buyers < 2 || stats.items.has(sid)) continue;
     for (const o of offersFor(sid)) {
       add(o, 3, (o.kind === "deal" ? w.popularDeal : w.popularCheap) + w.popularPerBuyer * buyers, "Često se kupuje");
+    }
+  }
+  // C2) the best offers in the subcategories many people buy (sok, margarin, kafa, jaja, mleko...),
+  // so the list is not limited to the exact products on a handful of receipts.
+  if (ctx.popularSubs) {
+    for (const offers of ctx.byMid.values()) {
+      for (const o of offers) {
+        const buyers = ctx.popularSubs.get(normSub(o.sid, ctx.std)) ?? 0;
+        if (buyers < 3 || stats.items.has(o.sid)) continue;
+        add(o, 3, (o.kind === "deal" ? w.popularDeal : w.popularCheap) + (w.popularPerBuyer / 2) * buyers, "Često se kupuje");
+      }
     }
   }
   // D) staples: best offer per everyday subcategory (from his main store when we know it)
