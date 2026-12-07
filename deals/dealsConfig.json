@@ -9,7 +9,7 @@
   "fatigueDays": 3,
   "fatiguePenalty": 12,
 
-  "excludeMidCategories": ["Piva", "Vina", "Žestoka pića", "Alkoholna pića", "Cigarete"],
+  "excludeMidCategories": ["Cigarete"],
 
   "thresholds": {
     "ownMinSaveRsd": 25,
