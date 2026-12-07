@@ -9,7 +9,7 @@
  *   npx ts-node --transpile-only deals/runDeals.ts --city=nis --user=<uuid> --date=2026-12-05
  *
  * Pravila i brojevi: deals/dealsConfig.json.
- * Liste i omiljeni se citaju iz Supabase-a (SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY). Bez njih racuna
+ * Liste i omiljeni se citaju iz Supabase-a (SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY: secret key sb_secret_... ili stari service_role). Bez njih racuna
  * samo iz racuna i to ispise u log.
  */
 import prisma from "../prismaClient";
@@ -46,13 +46,21 @@ function foldCity(s: string | null | undefined): string {
     .replace(/đ/g, "dj");
 }
 
-/** Receipt PIB name -> chain name used in "Product".store. */
+/** Receipt store name -> chain name used in "Product".store. */
 function receiptChain(name: string | null): string | null {
   if (!name) return null;
   const n = name.toLowerCase();
   if (n.includes("spin")) return "Spin";
   if (n.includes("lazar")) return "Mlekara Lazar";
-  return name.trim();
+  // Prima Nova is the legal name of Zlatan Trag.
+  if (n.includes("prima nova") || n.includes("zlatan trag")) return "Zlatan Trag";
+  if (n.includes("idea")) return "Idea";
+  if (n.includes("delhaize") || n.includes("maxi")) return "Maxi";
+  if (n.includes("univerexport")) return "Univerexport";
+  if (n.includes("velpro") || n === "as") return "AS";
+  if (/\bdis\b/.test(n)) return "DIS";
+  // Anything else (a cafe, a kiosk...) is not a grocery chain we compare: it does not count as a store.
+  return null;
 }
 
 type SupabaseRow = { user_id: string; product_id: string; added_at_ms: number | string | null };
@@ -66,7 +74,15 @@ async function fetchSupabase(table: string): Promise<SupabaseRow[] | null> {
   for (let from = 0; ; from += page) {
     const res = await fetch(
       `${url.replace(/\/$/, "")}/rest/v1/${table}?select=user_id,product_id,added_at_ms&order=user_id.asc,product_id.asc`,
-      { headers: { apikey: key, Authorization: `Bearer ${key}`, Range: `${from}-${from + page - 1}`, "Range-Unit": "items" } },
+      {
+        headers: {
+          apikey: key,
+          // New Supabase secret keys (sb_secret_...) go only in "apikey"; the legacy service_role JWT also as Bearer.
+          ...(key.startsWith("eyJ") ? { Authorization: `Bearer ${key}` } : {}),
+          Range: `${from}-${from + page - 1}`,
+          "Range-Unit": "items",
+        },
+      },
     );
     if (!res.ok) throw new Error(`Supabase ${table}: HTTP ${res.status}`);
     const chunk = (await res.json()) as SupabaseRow[];
@@ -112,7 +128,10 @@ export async function runDealsReport(options: DealsRunOptions = {}) {
   const receiptRows = await prisma.$queryRawUnsafe<
     Array<{ id: number; userId: string; store: string | null; at: Date | null; total: number | null }>
   >(
-    `select r.id, r."userId", r."fiscalStoreName" as store, r."purchasedAt" as at,
+    `select r.id, r."userId",
+            coalesce(r."fiscalStoreName",
+                     ${hasLines ? `(select l.store from "ReceiptLine" l where l."receiptId" = r.id and l.store is not null limit 1)` : "null"}) as store,
+            r."purchasedAt" as at,
             ${hasLines ? `(select sum(l."totalRsd")::float8 from "ReceiptLine" l where l."receiptId" = r.id)` : "null::float8"} as total
        from "ReceiptScan" r
       where r.status = 'confirmed' and r."userId" is not null`,
