@@ -89,6 +89,8 @@ export type CityContext = {
   popular: Map<number, number>;
   /** subcategory -> number of distinct users who bought something in it (scanned receipts only). */
   popularSubs?: Map<string, number>;
+  /** "subcategory|brand" (lowercase brand) -> distinct users who bought that brand there (receipts). */
+  popularBrands?: Map<string, number>;
 };
 
 export type UserStats = {
@@ -473,6 +475,16 @@ export function rankForUser(
       add(o, isBrand ? 1 : 2, base, isBrand ? "Tvoj brend" : capitalize(sub || mid));
     }
   }
+  // What people really buy inside a subcategory: a deep discount on a brand nobody buys (Orangina
+  // at -50%) must not beat the brands people put in the basket (Coca-Cola, Knjaz, Moja Kravica).
+  const brandAdj = (o: Offer): number => {
+    if (!ctx.popularBrands) return 0;
+    const brand = (ctx.std.get(o.sid)?.brand ?? "").toLowerCase();
+    const buyers = brand ? ctx.popularBrands.get(`${normSub(o.sid, ctx.std)}|${brand}`) ?? 0 : 0;
+    if (buyers === 0 && (ctx.popular.get(o.sid) ?? 0) === 0) return -(w.unknownBrandPenalty ?? 0);
+    return (w.popularBrandPerBuyer ?? 0) * Math.min(buyers, w.popularBrandCap ?? 0);
+  };
+
   // C) what many people in the city buy
   for (const [sid, buyers] of ctx.popular) {
     if (buyers < 2 || stats.items.has(sid)) continue;
@@ -487,7 +499,12 @@ export function rankForUser(
       for (const o of offers) {
         const buyers = ctx.popularSubs.get(normSub(o.sid, ctx.std)) ?? 0;
         if (buyers < 3 || stats.items.has(o.sid)) continue;
-        add(o, 3, (o.kind === "deal" ? w.popularDeal : w.popularCheap) + (w.popularPerBuyer / 2) * buyers, "Često se kupuje");
+        add(
+          o,
+          3,
+          (o.kind === "deal" ? w.popularDeal : w.popularCheap) + (w.popularPerBuyer / 2) * buyers + brandAdj(o),
+          "Često se kupuje",
+        );
       }
     }
   }
@@ -498,7 +515,7 @@ export function rankForUser(
       if (!fillerSubs.has(sub) || stats.items.has(o.sid)) continue;
       if (main && o.chain !== main) continue;
       const food = cfg.nonFoodKeywords.some((k) => sub.includes(k)) ? 0 : w.fillerFood;
-      add(o, 3, w.filler + food, "Često se kupuje");
+      add(o, 3, w.filler + food + brandAdj(o), "Često se kupuje");
     }
   }
 

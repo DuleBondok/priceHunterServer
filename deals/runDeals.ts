@@ -232,6 +232,7 @@ export async function runDealsReport(options: DealsRunOptions = {}) {
   // whatever was on the home screen. Both cities together, so Niš (few receipts) is not empty.
   const buyersBySid = new Map<number, Set<string>>();
   const buyersBySub = new Map<string, Set<string>>();
+  const buyersByBrand = new Map<string, Set<string>>();
   for (const row of lineRows) {
     const sid = Number(row.sid);
     if (!std.has(sid)) continue;
@@ -241,10 +242,17 @@ export async function runDealsReport(options: DealsRunOptions = {}) {
     if (sub) {
       if (!buyersBySub.has(sub)) buyersBySub.set(sub, new Set());
       buyersBySub.get(sub)!.add(row.userId);
+      const brand = (std.get(sid)?.brand ?? "").toLowerCase();
+      if (brand) {
+        const key = `${sub}|${brand}`;
+        if (!buyersByBrand.has(key)) buyersByBrand.set(key, new Set());
+        buyersByBrand.get(key)!.add(row.userId);
+      }
     }
   }
   const receiptPopular = new Map([...buyersBySid].map(([sid, set]) => [sid, set.size] as [number, number]));
   const receiptPopularSubs = new Map([...buyersBySub].map(([sub, set]) => [sub, set.size] as [string, number]));
+  const receiptPopularBrands = new Map([...buyersByBrand].map(([k, set]) => [k, set.size] as [string, number]));
 
   const summary: Record<string, { users: number; personal: number; levels: Record<string, number> }> = {};
   for (const city of cities) {
@@ -260,9 +268,15 @@ export async function runDealsReport(options: DealsRunOptions = {}) {
       byMid: buildCityOffers(index, std, chains, cfg),
       popular: receiptPopular,
       popularSubs: receiptPopularSubs,
+      popularBrands: receiptPopularBrands,
     };
     const cityList = rankForUser(null, ctx, cfg, `city:${city}`, day);
     console.log(`[DEALS] ${city}: lanci ${[...chains].join(", ")}; ${users.length} korisnika; lista za nove: ${cityList.length}`);
+    if (!write) {
+      for (const it of cityList) {
+        console.log(`   ${String(it.score).padStart(7)}  ${it.name} (${it.brand ?? "-"}) – ${it.store} ${it.price} (${it.kind} ${it.ref})`);
+      }
+    }
 
     const levels: Record<string, number> = {};
     const profiles: unknown[] = [];
