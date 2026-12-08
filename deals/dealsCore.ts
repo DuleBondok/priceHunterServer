@@ -211,12 +211,18 @@ export function buildCityOffers(
   return byMid;
 }
 
-/** Which signals count. Lists and favourites from the in-app challenges are mostly noise. */
+/**
+ * Which signals count. Receipts first: with at least one matched receipt line, only receipts.
+ * Without receipts, a list / favourites count only when they look like real use (see config).
+ */
 export function usablePurchases(purchases: Purchase[], cfg: DealsConfig): Purchase[] {
   const receipts = purchases.filter((p) => p.source === "receipt");
   const list = purchases.filter((p) => p.source === "list");
   const favs = purchases.filter((p) => p.source === "favourite");
   const out = [...receipts];
+  // Bought something (scanned receipt): only real purchases count. Lists and favourites are left
+  // out, since in the challenges people added whatever was on the home screen.
+  if (receipts.length > 0) return out;
   const listProducts = new Set(list.map((p) => p.sid));
   const weeks = new Set(list.filter((p) => p.at).map((p) => Math.floor(p.at!.getTime() / (7 * DAY_MS))));
   const listOk = listProducts.size >= cfg.listMinProducts || weeks.size >= cfg.listMinWeeks;

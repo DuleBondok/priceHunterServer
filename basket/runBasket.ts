@@ -88,7 +88,7 @@ function variantPayload(
     key,
     label,
     shortLabel,
-    itemCount: res.winner.items.reduce((s, i) => s + i.qty, 0),
+    itemCount: res.winner.items.length, // different products, not pieces (6 x voda = 1)
     winner: { chain: res.winner.chain, total: res.winner.total, items: res.winner.items },
     others: res.others,
     nearTie: res.nearTie,
@@ -206,7 +206,7 @@ async function runOneBasket(
         cityLabel: city.label,
         date: today,
         computedAt: computedAt.toISOString(),
-        itemCount: res.winner.items.reduce((s, i) => s + i.qty, 0),
+        itemCount: res.winner.items.length, // different products, not pieces (6 x voda = 1)
         winner: { chain: res.winner.chain, total: res.winner.total, items: res.winner.items },
         others: res.others,
         nearTie: res.nearTie,
