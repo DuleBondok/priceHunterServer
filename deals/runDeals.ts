@@ -189,6 +189,7 @@ export async function runDealsReport(options: DealsRunOptions = {}) {
   for (const r of list) pushRow(r, "list");
   for (const r of fav) pushRow(r, "favourite");
 
+
   // --- catalog, prices, chains per city
   const stdRows = await prisma.$queryRawUnsafe<
     Array<{ id: number; name: string; brand: string | null; image: string | null; mid: string | null; sub: string | null }>

@@ -214,24 +214,13 @@ export function buildCityOffers(
 }
 
 /**
- * Which signals count. Receipts first: with at least one matched receipt line, only receipts.
- * Without receipts, a list / favourites count only when they look like real use (see config).
+ * Which signals count: only scanned receipts (what he really bought). The shopping list and
+ * favourites are left out on purpose: people add whatever they see on the home (and in
+ * "Moje akcije" itself), so they fed the list back to itself. Without receipts he gets the
+ * city's list: what people here buy most and the everyday basket staples.
  */
-export function usablePurchases(purchases: Purchase[], cfg: DealsConfig): Purchase[] {
-  const receipts = purchases.filter((p) => p.source === "receipt");
-  const list = purchases.filter((p) => p.source === "list");
-  const favs = purchases.filter((p) => p.source === "favourite");
-  const out = [...receipts];
-  // Bought something (scanned receipt): only real purchases count. Lists and favourites are left
-  // out, since in the challenges people added whatever was on the home screen.
-  if (receipts.length > 0) return out;
-  const listProducts = new Set(list.map((p) => p.sid));
-  const weeks = new Set(list.filter((p) => p.at).map((p) => Math.floor(p.at!.getTime() / (7 * DAY_MS))));
-  const listOk = listProducts.size >= cfg.listMinProducts || weeks.size >= cfg.listMinWeeks;
-  if (listOk) out.push(...list);
-  const favOk = favs.length >= cfg.favouriteMinCount;
-  for (const f of favs) if (favOk || listProducts.has(f.sid)) out.push(f);
-  return out;
+export function usablePurchases(purchases: Purchase[], _cfg: DealsConfig): Purchase[] {
+  return purchases.filter((p) => p.source === "receipt");
 }
 
 export function buildStats(user: UserInput, std: Map<number, StdInfo>, cfg: DealsConfig): UserStats {
@@ -561,7 +550,10 @@ export function rankForUser(
 
   // Small things never lead the shelf.
   const head = pick.filter((c) => !c.small).slice(0, t.smallNotInTop);
-  return [...head, ...pick.filter((c) => !head.includes(c))];
+  const out = [...head, ...pick.filter((c) => !head.includes(c))];
+  // Two columns on the "Moje akcije" screen: an even count, so the last row is never half empty.
+  if (out.length > 4 && out.length % 2 === 1) out.pop();
+  return out;
 }
 
 function capitalize(s: string): string {
