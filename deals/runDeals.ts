@@ -302,7 +302,10 @@ export async function runDealsReport(options: DealsRunOptions = {}) {
         const own = offers.filter((o) => o.chain === chain && o.kind === "deal");
         if (own.length) byMid.set(mid, own);
       }
-      const items = rankForUser(null, { ...ctx, chains: new Set([chain]), byMid }, cfg, `chain:${city}:${chain}`, day).filter(
+      // Longer than what is shown (16): the app leaves out what the user already has in
+      // "Akcije za tebe", and the next ones move up instead of the section getting short.
+      const chainCfg = { ...cfg, fillUpTo: 40, maxItems: 40 };
+      const items = rankForUser(null, { ...ctx, chains: new Set([chain]), byMid }, chainCfg, `chain:${city}:${chain}`, day).filter(
         (it) => it.kind === "deal" && it.ref > it.price && (it.ref - it.price) / it.ref >= cfg.thresholds.dealMinPct,
       );
       if (items.length % 2 === 1 && items.length > 4) items.pop();
