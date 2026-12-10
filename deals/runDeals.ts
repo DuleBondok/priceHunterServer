@@ -21,6 +21,7 @@ import {
   buildStats,
   computeTraits,
   rankForUser,
+  type Offer,
   normSub,
   type CityContext,
   type DealsConfig,
@@ -189,6 +190,18 @@ export async function runDealsReport(options: DealsRunOptions = {}) {
   for (const r of list) pushRow(r, "list");
   for (const r of fav) pushRow(r, "favourite");
 
+  // --- habits survey from the app (stores + what he buys); counts only without receipts
+  if (await tableExists("UserHabitSurvey")) {
+    const rows = await prisma.$queryRawUnsafe<Array<{ userId: string; stores: unknown; buys: unknown }>>(
+      `select "userId", stores, buys from "UserHabitSurvey"`,
+    );
+    const strings = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
+    for (const r of rows) {
+      const u = inputs.get(r.userId);
+      if (u) u.survey = { stores: strings(r.stores), buys: strings(r.buys) };
+    }
+  }
+
 
   // --- catalog, prices, chains per city
   const stdRows = await prisma.$queryRawUnsafe<
@@ -279,17 +292,42 @@ export async function runDealsReport(options: DealsRunOptions = {}) {
       }
     }
 
+    // "Akcije u tvojoj prodavnici" (home): the best akcije of each chain on its own, picked the same
+    // way as the city list (what people buy, popular brands, everyday staples), only real
+    // discounts. The app API picks the chain per user (his store, survey, nearest).
+    const chainLists: Array<{ chain: string; items: RankedItem[] }> = [];
+    for (const chain of chains) {
+      const byMid = new Map<string, Offer[]>();
+      for (const [mid, offers] of ctx.byMid) {
+        const own = offers.filter((o) => o.chain === chain && o.kind === "deal");
+        if (own.length) byMid.set(mid, own);
+      }
+      const items = rankForUser(null, { ...ctx, chains: new Set([chain]), byMid }, cfg, `chain:${city}:${chain}`, day).filter(
+        (it) => it.kind === "deal" && it.ref > it.price && (it.ref - it.price) / it.ref >= cfg.thresholds.dealMinPct,
+      );
+      if (items.length % 2 === 1 && items.length > 4) items.pop();
+      chainLists.push({ chain, items });
+    }
+    console.log(`[DEALS] ${city}: akcije po prodavnici ${chainLists.map((c) => `${c.chain} ${c.items.length}`).join(", ")}`);
+    if (!write) {
+      for (const c of chainLists) {
+        console.log(`   -- ${c.chain}: ${c.items.slice(0, 6).map((it) => it.name).join(" | ")}`);
+      }
+    }
+
     const levels: Record<string, number> = {};
     const profiles: unknown[] = [];
     const traits: unknown[] = [];
     const snapshots: unknown[] = [];
     for (const u of users) {
+      // Survey stores we do not compare here (Lidl...) do not count as his stores.
+      if (u.survey) u.survey = { ...u.survey, stores: u.survey.stores.filter((s) => chains.has(s)) };
       const stats = buildStats(u, std, cfg);
       const profile = buildProfile(u, stats, cfg);
       levels[profile.dataLevel] = (levels[profile.dataLevel] ?? 0) + 1;
       profiles.push({ userId: u.userId, city, ...profile });
       for (const t of computeTraits(stats, std, cfg)) traits.push({ userId: u.userId, city, ...t });
-      if (profile.dataLevel === "receipt" || profile.dataLevel === "list") {
+      if (profile.dataLevel === "receipt" || profile.dataLevel === "survey" || profile.dataLevel === "list") {
         const items = rankForUser(stats, ctx, cfg, u.userId, day, recent.get(u.userId));
         snapshots.push({ userId: u.userId, city, source: "personal", items });
         if (options.userId) {
@@ -309,6 +347,21 @@ export async function runDealsReport(options: DealsRunOptions = {}) {
       day,
       JSON.stringify(cityList),
     );
+    await prisma.$executeRawUnsafe(
+      `create table if not exists "ChainDealsSnapshot" (
+         city text not null, chain text not null, day date not null, items jsonb not null,
+         "createdAt" timestamptz not null default now(), primary key (city, chain, day))`,
+    );
+    for (const c of chainLists) {
+      await prisma.$executeRawUnsafe(
+        `insert into "ChainDealsSnapshot" (city, chain, day, items, "createdAt") values ($1, $2, $3::date, $4::jsonb, now())
+         on conflict (city, chain, day) do update set items = excluded.items, "createdAt" = now()`,
+        city,
+        c.chain,
+        day,
+        JSON.stringify(c.items),
+      );
+    }
     for (let i = 0; i < profiles.length; i += BATCH) {
       await prisma.$executeRawUnsafe(
         `insert into "UserShoppingProfile" ("userId", city, "dataLevel", "mainStore", stores, receipts, "avgReceiptRsd",
@@ -362,11 +415,22 @@ export async function runDealsReport(options: DealsRunOptions = {}) {
         day,
       );
     }
+    // No personal list any more (no receipts): his older personal lists go too, so the app shows
+    // the city's list instead of a stale personal one (it reads his newest row for a few days).
+    const personalIds = new Set((snapshots as Array<{ userId: string }>).map((x) => x.userId));
+    const cityOnly = userIds.filter((id) => !personalIds.has(id));
+    for (let i = 0; i < cityOnly.length; i += BATCH) {
+      await prisma.$executeRawUnsafe(
+        `delete from "UserDealsSnapshot" where "userId" = any($1::text[])`,
+        cityOnly.slice(i, i + BATCH),
+      );
+    }
   }
 
   if (write) {
     await prisma.$executeRawUnsafe(`delete from "UserDealsSnapshot" where day < ($1::date - $2::int)`, day, cfg.snapshotKeepDays);
     await prisma.$executeRawUnsafe(`delete from "CityDealsSnapshot" where day < ($1::date - $2::int)`, day, cfg.snapshotKeepDays);
+    await prisma.$executeRawUnsafe(`delete from "ChainDealsSnapshot" where day < ($1::date - $2::int)`, day, cfg.snapshotKeepDays);
   }
   console.log(`[DEALS] Gotovo za ${((Date.now() - started) / 1000).toFixed(1)} s`);
   return summary;

@@ -86,6 +86,24 @@
   ],
   "nonFoodKeywords": ["deterd", "omekš", "toalet"],
 
+  "surveyCategoryCount": 3,
+  "surveyBuys": {
+    "kafa": ["Kafa"],
+    "mlecno": ["Mleko", "Kiselo - mlečni proizvodi", "Sir", "Maslac", "Slatke pavlake i pavlake za kuvanje"],
+    "meso": ["Salama", "Viršle i parizeri", "Slajs pakovanja", "Paštete i mesne konzerve", "Suhomesnato rinfuz", "Kobasice", "Pakovano meso", "Sveze meso", "Smrznuto meso"],
+    "hleb": ["Hleb i peciva"],
+    "voce_povrce": ["Sveže voće", "Sveže povrće", "Upakovano voće i povrće", "Smrznuto povrće"],
+    "namirnice": ["Ulje", "Brašno", "Šećer", "Testenine", "Pirinač", "Jaja"],
+    "slatko": ["Čokoladni proizvodi", "Keks", "Grickalice", "Bombone, žvake i lizalice", "Sladoled"],
+    "sokovi": ["Sokovi", "Voda"],
+    "alkohol": ["Piva", "Vino"],
+    "riba": ["Riblje konzerve i paštete", "Smrznuta riba", "Sveza riba"],
+    "hemija": ["Deterdženti za veš", "Omekšivači za veš", "Sredstva za čišćenje", "Deterdženti za sudove", "Papirna galanterija"],
+    "kozmetika": ["Nega kose", "Gelovi za tuširanje", "Dezodoransi", "Oralna higijena", "Sapuni"],
+    "ljubimci": ["Hrana za pse", "Hrana za mačke"],
+    "beba": ["Pelene", "Kašice za decu", "Mleko za bebe", "Dečija hrana", "Dečija higijena"]
+  },
+
   "traits": [
     { "key": "buys_cat_food", "label": "Ima mačku", "mids": ["Hrana za mačke"], "identity": true },
     { "key": "buys_dog_food", "label": "Ima psa", "mids": ["Hrana za pse"], "identity": true },

@@ -44,6 +44,10 @@ export type DealsConfig = {
   fillerSubCategories: string[];
   nonFoodKeywords: string[];
   traits: Array<{ key: string; label: string; mids: string[]; identity?: boolean; valueFromSub?: boolean }>;
+  /** Habits survey answer key ("kafa") -> midCategories it stands for. */
+  surveyBuys?: Record<string, string[]>;
+  /** How strongly a ticked answer counts per category (like this many purchases there). */
+  surveyCategoryCount?: number;
 };
 
 export type StdInfo = {
@@ -67,6 +71,8 @@ export type UserInput = {
   city: string;
   receipts: Receipt[];
   purchases: Purchase[];
+  /** Habits survey (app): stores (chains in his city) and answer keys. Used only without receipts. */
+  survey?: { stores: string[]; buys: string[] } | null;
 };
 
 export type Offer = {
@@ -108,7 +114,7 @@ export type UserStats = {
 };
 
 export type Profile = {
-  dataLevel: "receipt" | "list" | "weak" | "none";
+  dataLevel: "receipt" | "survey" | "list" | "weak" | "none";
   mainStore: string | null;
   stores: Record<string, number>;
   receipts: number;
@@ -262,8 +268,25 @@ export function buildStats(user: UserInput, std: Map<number, StdInfo>, cfg: Deal
       if (!prevSub || p.at > prevSub) lastBoughtSub.set(sub, p.at);
     }
   }
-  const mainStore = [...stores.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+  let mainStore = [...stores.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+
+  // No receipts: the habits survey stands in. The ticked groups count as categories he buys
+  // (enough to get the best offers there), the ticked stores as his stores; one store = main.
+  if (usesSurvey(user) && user.survey) {
+    const count = cfg.surveyCategoryCount ?? 3;
+    for (const key of user.survey.buys) {
+      for (const mid of cfg.surveyBuys?.[key] ?? []) add(mids, mid, count);
+    }
+    for (const chain of user.survey.stores) add(stores, chain, 1);
+    mainStore = user.survey.stores.length === 1 ? user.survey.stores[0] : null;
+  }
   return { items, lastBought, lastBoughtSub, mids, subs, brandsByMid, brands, stores, mainStore };
+}
+
+/** Survey answers count only for someone without receipts (what he really bought comes first). */
+export function usesSurvey(user: UserInput): boolean {
+  if (!user.survey || (user.survey.buys.length === 0 && user.survey.stores.length === 0)) return false;
+  return user.receipts.length === 0 && !user.purchases.some((p) => p.source === "receipt");
 }
 
 export function buildProfile(user: UserInput, stats: UserStats, cfg: DealsConfig): Profile {
@@ -274,7 +297,15 @@ export function buildProfile(user: UserInput, stats: UserStats, cfg: DealsConfig
   // Spin receipts do not count as a store, but their recognised lines are real purchases.
   const receiptItems = usable.some((p) => p.source === "receipt");
   const dataLevel: Profile["dataLevel"] =
-    receipts.length > 0 || receiptItems ? "receipt" : listCount > 0 ? "list" : anyList >= 2 ? "weak" : "none";
+    receipts.length > 0 || receiptItems
+      ? "receipt"
+      : usesSurvey(user)
+        ? "survey"
+        : listCount > 0
+          ? "list"
+          : anyList >= 2
+            ? "weak"
+            : "none";
   const totals = receipts.map((r) => r.totalRsd).filter((x): x is number => x != null && x > 0);
   const days = new Map<number, number>();
   for (const r of receipts) if (r.at) days.set((r.at.getDay() + 6) % 7, (days.get((r.at.getDay() + 6) % 7) ?? 0) + 1);
@@ -451,19 +482,6 @@ export function rankForUser(
   for (const sid of stats.items.keys()) {
     for (const o of offersFor(sid)) add(o, 0, o.kind === "deal" ? w.ownDeal : w.ownCheap, "Kupuješ ovo");
   }
-  // B) his brands and subcategories
-  for (const [mid, count] of stats.mids) {
-    for (const o of ctx.byMid.get(mid) ?? []) {
-      if (stats.items.has(o.sid)) continue;
-      const sub = normSub(o.sid, ctx.std);
-      const boughtSub = (stats.subs.get(sub) ?? 0) > 0;
-      if (!boughtSub && count < 3) continue;
-      const brand = (ctx.std.get(o.sid)?.brand ?? "").toLowerCase();
-      const isBrand = !!brand && (stats.brandsByMid.get(mid)?.has(brand) ?? false);
-      const base = (isBrand ? w.brand : w.category) + w.perCategoryPurchase * count + (boughtSub ? w.boughtSubCategory : 0);
-      add(o, isBrand ? 1 : 2, base, isBrand ? "Tvoj brend" : capitalize(sub || mid));
-    }
-  }
   // What people really buy inside a subcategory: a deep discount on a brand nobody buys (Orangina
   // at -50%) must not beat the brands people put in the basket (Coca-Cola, Knjaz, Moja Kravica).
   const brandAdj = (o: Offer): number => {
@@ -474,6 +492,20 @@ export function rankForUser(
     return (w.popularBrandPerBuyer ?? 0) * Math.min(buyers, w.popularBrandCap ?? 0);
   };
 
+  // B) his brands and subcategories
+  for (const [mid, count] of stats.mids) {
+    for (const o of ctx.byMid.get(mid) ?? []) {
+      if (stats.items.has(o.sid)) continue;
+      const sub = normSub(o.sid, ctx.std);
+      const boughtSub = (stats.subs.get(sub) ?? 0) > 0;
+      if (!boughtSub && count < 3) continue;
+      const brand = (ctx.std.get(o.sid)?.brand ?? "").toLowerCase();
+      const isBrand = !!brand && (stats.brandsByMid.get(mid)?.has(brand) ?? false);
+      const base = (isBrand ? w.brand : w.category) + w.perCategoryPurchase * count + (boughtSub ? w.boughtSubCategory : 0);
+      // Not his own brand: the brands people here really buy go first (no -50% on a brand nobody buys).
+      add(o, isBrand ? 1 : 2, base + (isBrand ? 0 : brandAdj(o)), isBrand ? "Tvoj brend" : capitalize(sub || mid));
+    }
+  }
   // C) what many people in the city buy
   for (const [sid, buyers] of ctx.popular) {
     if (buyers < 2 || stats.items.has(sid)) continue;
