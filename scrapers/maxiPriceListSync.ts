@@ -9,6 +9,9 @@
  *   - bar-kod -> red iz cenovnika formata "Maxi" (prodavnice)
  *   - upis u Product: price, priceBeforeDiscount, offerEndsOn (+ bar-kod u ProductBarcode)
  *   - proizvodi kojih nema u Maxi prodavnicama zadrzavaju cenu sa sajta
+ *   - ako je na sajtu jeftinije nego sto cenovnik kaze za online, cenovnik ne zna za tu akciju
+ *     (Maxi akciju iz kataloga koja ne vazi u svim objektima ne upisuje za format "Maxi"):
+ *     ostaje cena sa sajta. Akcija koju cenovnik ima samo za online (Persil) ne vazi u prodavnici.
  *
  * Ako fajl ne stigne, nije ispravan, star je ili bi previse cena skocilo/palo,
  * nista se ne upisuje i ostaju cene sa sajta.
@@ -214,6 +217,7 @@ export async function runMaxiPriceListSync(opts: { write: boolean }): Promise<Ma
 
   // bar-kod -> red iz prodavnice; ime -> bar-kod (online pa prodavnica; dvosmislena imena se preskacu)
   const storeByBarcode = new Map<string, Row>();
+  const onlineByBarcode = new Map<string, Row>();
   const byName = new Map<string, string | null>();
   const addName = (key: string, barcode: string) => {
     if (!key) return;
@@ -223,7 +227,12 @@ export async function runMaxiPriceListSync(opts: { write: boolean }): Promise<Ma
   };
   for (const r of rows) {
     if (r.format === STORE_FORMAT) storeByBarcode.set(r.barcode, r);
+    else if (r.format === ONLINE_FORMAT) onlineByBarcode.set(r.barcode, r);
   }
+  const effective = (r: Row) => {
+    const on = r.sale != null && r.sale < r.regular && (!r.saleFrom || r.saleFrom <= today) && (!r.saleTo || r.saleTo >= today);
+    return on ? r.sale! : r.regular;
+  };
   const onlineNames = new Map<string, string | null>();
   for (const r of rows.filter((x) => x.format === ONLINE_FORMAT)) {
     const key = norm(`${r.brand} ${r.name}`);
@@ -245,6 +254,7 @@ export async function runMaxiPriceListSync(opts: { write: boolean }): Promise<Ma
   let matched = 0;
   let onSale = 0;
   let bigChanges = 0;
+  let keptSite = 0;
 
   for (const p of products) {
     const key = norm(p.name);
@@ -254,6 +264,14 @@ export async function runMaxiPriceListSync(opts: { write: boolean }): Promise<Ma
     const r = storeByBarcode.get(barcode);
     if (!r) continue; // nema ga u Maxi prodavnicama -> ostaje cena sa sajta
     matched++;
+
+    // Sajt jeftiniji od onoga sto cenovnik kaze za online: cenovnik ne zna za tu akciju -> sajt.
+    const sitePrice = priceNum(p.price);
+    const online = onlineByBarcode.get(barcode);
+    if (sitePrice != null && online && sitePrice < effective(online) - 0.005 && sitePrice <= effective(r) + 0.005) {
+      keptSite++;
+      continue;
+    }
 
     const saleActive =
       r.sale != null && r.sale < r.regular && (!r.saleFrom || r.saleFrom <= today) && (!r.saleTo || r.saleTo >= today);
@@ -292,7 +310,7 @@ export async function runMaxiPriceListSync(opts: { write: boolean }): Promise<Ma
   console.log(
     `[MAXI-CSV] Cenovnik ${listDate}: ${products.length} proizvoda, ${matched} spojeno sa prodavnicom, ` +
       `${onSale} na akciji, ${updates.length} cena se menja, ${newBarcodes.length} novih bar-kodova, ` +
-      `${bigChanges} promena >50%`,
+      `${bigChanges} promena >50%, ${keptSite} zadrzano sa sajta (akcija koje nema u cenovniku)`,
   );
 
   if (matched < MIN_MATCHED) return fail(`spojeno samo ${matched} proizvoda (ocekivano ${MIN_MATCHED}+)`, summary);
