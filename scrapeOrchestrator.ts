@@ -6,6 +6,7 @@ import { Prisma } from "@prisma/client";
 import prisma from "./prismaClient";
 import { scraperProcessEnv } from "./scrapers/puppeteerEnv";
 import { refreshHomeShelvesAfterScrape } from "./homeShelves";
+import { runMaxiPriceListSync } from "./scrapers/maxiPriceListSync";
 
 type StepStatus = "success" | "failed";
 type RunStatus = "running" | "success" | "partial" | "failed";
@@ -723,6 +724,15 @@ export async function runAllCompleteScrapers(
         console.log(
           `[SCRAPE] ${step.store} OK in ${(result.durationMs / 1000).toFixed(1)}s`,
         );
+      }
+    }
+
+    // Maxi: cene iz prodavnica (zvanicni cenovnik) preko cena sa sajta, pre polica i akcija.
+    if (stepsToRun.some((s) => s.store === "Maxi")) {
+      try {
+        await runMaxiPriceListSync({ write: true });
+      } catch (err) {
+        console.error("[MAXI-CSV] Greska, ostaju cene sa sajta:", err instanceof Error ? err.message : err);
       }
     }
 
