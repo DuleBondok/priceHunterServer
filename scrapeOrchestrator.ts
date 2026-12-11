@@ -7,6 +7,7 @@ import prisma from "./prismaClient";
 import { scraperProcessEnv } from "./scrapers/puppeteerEnv";
 import { refreshHomeShelvesAfterScrape } from "./homeShelves";
 import { runMaxiPriceListSync } from "./scrapers/maxiPriceListSync";
+import { applyManualPromos } from "./scrapers/applyManualPromos";
 
 type StepStatus = "success" | "failed";
 type RunStatus = "running" | "success" | "partial" | "failed";
@@ -734,6 +735,12 @@ export async function runAllCompleteScrapers(
       } catch (err) {
         console.error("[MAXI-CSV] Greska, ostaju cene sa sajta:", err instanceof Error ? err.message : err);
       }
+    }
+    // Rucne akcijske cene iz admina (katalog, Moj Maxi) ponovo preko cena koje je scraper upisao.
+    try {
+      await applyManualPromos();
+    } catch (err) {
+      console.error("[MANUAL-PROMO] Greska:", err instanceof Error ? err.message : err);
     }
 
     const doneRun = finalizeRun(run);
