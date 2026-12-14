@@ -4,15 +4,17 @@
  *
  * Rules:
  * - Only the chains of that city (TOP_DISCOUNT_CITY_CHAINS).
- * - Only a real akcija: regular price above the price, not past its end date (an expired
- *   akcija whose price is still the akcija price is skipped until the scraper refreshes it).
+ * - The product's cheapest price in the city must be a real akcija: regular price above it, not
+ *   past its end date (an expired akcija still at its akcija price is skipped until the scraper
+ *   refreshes it). That one akcija is what the card shows: its price, its regular price struck,
+ *   its discount. A bigger akcija somewhere else at a higher price does not count.
  * - A "regular" price far above what the other chains ask for the same product (> 30% over
  *   their median regular price) is not believed: the discount is counted against that median.
  * - Akcija only with the loyalty card (💳): kept, but after all the ordinary ones.
  * - Niche categories (babies, pets, alcohol...) out; at least 5% off.
- * - The first 8 (the home): at most 3 from one chain, 2 from one category and 2 non-food
- *   (kućna hemija, lična higijena). The rest (up to 80, „Vidi sve”): at most 8 per category.
- * - Every part is ordered from the biggest discount down.
+ * - From the biggest discount down, at most 8 per category (so „Vidi sve” is not all detergent).
+ * The home's 8 (one per brand, at most 3 per chain, 2 per category, 2 non-food) are picked by the
+ * API (server/topDiscounts.ts), after the admin's changes and without what the home already shows.
  */
 import { Prisma, type PrismaClient } from "@prisma/client";
 
@@ -22,18 +24,13 @@ export const TOP_DISCOUNT_CITY_CHAINS: Record<string, string[]> = {
   leskovac: ["Univerexport", "Zlatan Trag", "Idea", "Maxi"],
 };
 
-/** Cards on the home; the list itself goes up to LIST_LIMIT for „Vidi sve”. */
-export const TOP_DISCOUNT_HOME_COUNT = 8;
-const LIST_LIMIT = 80;
+/** Candidates kept per city (the API picks the home's 8 and shows the rest in „Vidi sve”). */
+const LIST_LIMIT = 120;
 const MIN_DISCOUNT_PCT = 5;
 /** Regular price more than this much above the other chains' median regular price → not believed. */
 const INFLATED_REGULAR_FACTOR = 1.3;
-const HOME_MAX_PER_CHAIN = 3;
-const HOME_MAX_PER_CATEGORY = 2;
-const HOME_MAX_NON_FOOD = 2;
 const LIST_MAX_PER_CATEGORY = 8;
 
-const NON_FOOD_MAIN = new Set(["kućna hemija", "lična higijena"]);
 /** Same niche lists as the app (data/products.ts isEverydayProduct). */
 const NICHE_MAIN = new Set(["kutak za bebe", "kućni ljubimci", "zdrava hrana", "alkoholna pića"]);
 const NICHE_MID = new Set([
@@ -185,40 +182,35 @@ export function rankCityCandidates(
     const main = norm(info.mainCategory);
     const mid = norm(info.midCategory);
     if (NICHE_MAIN.has(main) || NICHE_MID.has(mid)) continue;
-    let best: Candidate | null = null;
-    for (const [key, offer] of chains) {
-      if (offer.before == null) continue;
-      const others = [...chains.entries()].filter(([k]) => k !== key).map(([, o]) => o.regular);
-      const med = median(others);
-      let reference = offer.before;
-      let corrected = false;
-      if (med != null && offer.before > med * INFLATED_REGULAR_FACTOR) {
-        reference = med;
-        corrected = true;
-      }
-      if (!(reference > offer.price)) continue;
-      const pct = round2(((reference - offer.price) / reference) * 100);
-      if (pct < MIN_DISCOUNT_PCT) continue;
-      const cand: Candidate = {
-        spId,
-        chain: offer.row.chain,
-        pct,
-        abs: round2(reference - offer.price),
-        card: offer.row.card,
-        regularCorrected: corrected,
-        correctedBefore: round2(reference),
-        mainCategory: main,
-        midCategory: mid,
-      };
-      // Within a product: an ordinary akcija before a card-only one, then the bigger discount.
-      if (
-        !best ||
-        (best.card && !cand.card) ||
-        (best.card === cand.card && (cand.pct > best.pct || (cand.pct === best.pct && cand.abs > best.abs)))
-      ) {
-        best = cand;
-      }
+    // Only the cheapest price in the city counts (an ordinary one before a card-only one at the
+    // same price), and it must be an akcija: the card and the product's page then show the same
+    // store, price, regular price and discount. A bigger akcija at a higher price does not count.
+    const offersList = [...chains.entries()];
+    offersList.sort((x, y) => x[1].price - y[1].price || Number(x[1].row.card) - Number(y[1].row.card));
+    const [key, offer] = offersList[0];
+    if (offer.before == null) continue;
+    const others = offersList.filter(([k]) => k !== key).map(([, o]) => o.regular);
+    const med = median(others);
+    let reference = offer.before;
+    let corrected = false;
+    if (med != null && offer.before > med * INFLATED_REGULAR_FACTOR) {
+      reference = med;
+      corrected = true;
     }
+    if (!(reference > offer.price)) continue;
+    const pct = round2(((reference - offer.price) / reference) * 100);
+    if (pct < MIN_DISCOUNT_PCT) continue;
+    const best: Candidate = {
+      spId,
+      chain: offer.row.chain,
+      pct,
+      abs: round2(reference - offer.price),
+      card: offer.row.card,
+      regularCorrected: corrected,
+      correctedBefore: round2(reference),
+      mainCategory: main,
+      midCategory: mid,
+    };
     if (best) candidates.push(best);
   }
 
@@ -230,52 +222,18 @@ export function rankCityCandidates(
   return { candidates, byProduct };
 }
 
-/** First 8 with the variety limits, then the rest up to the list size. */
+/** From the biggest discount down, at most LIST_MAX_PER_CATEGORY per category, LIST_LIMIT in all. */
 export function pickWithVariety(candidates: Candidate[]): Candidate[] {
-  const home: Candidate[] = [];
-  const perChain = new Map<string, number>();
+  const out: Candidate[] = [];
   const perCat = new Map<string, number>();
-  let nonFood = 0;
-  const used = new Set<number>();
   for (const c of candidates) {
-    if (home.length >= TOP_DISCOUNT_HOME_COUNT) break;
-    if (c.card) continue; // the home shows ordinary akcije
-    const chainKey = norm(c.chain);
-    const catKey = c.midCategory || c.mainCategory;
-    const isNonFood = NON_FOOD_MAIN.has(c.mainCategory);
-    if ((perChain.get(chainKey) ?? 0) >= HOME_MAX_PER_CHAIN) continue;
-    if ((perCat.get(catKey) ?? 0) >= HOME_MAX_PER_CATEGORY) continue;
-    if (isNonFood && nonFood >= HOME_MAX_NON_FOOD) continue;
-    home.push(c);
-    used.add(c.spId);
-    perChain.set(chainKey, (perChain.get(chainKey) ?? 0) + 1);
-    perCat.set(catKey, (perCat.get(catKey) ?? 0) + 1);
-    if (isNonFood) nonFood += 1;
-  }
-  // Too few ordinary ones passed the limits: fill the home from the rest in order.
-  for (const c of candidates) {
-    if (home.length >= TOP_DISCOUNT_HOME_COUNT) break;
-    if (used.has(c.spId)) continue;
-    home.push(c);
-    used.add(c.spId);
-  }
-
-  const rest: Candidate[] = [];
-  const listPerCat = new Map<string, number>();
-  for (const c of home) {
+    if (out.length >= LIST_LIMIT) break;
     const k = c.midCategory || c.mainCategory;
-    listPerCat.set(k, (listPerCat.get(k) ?? 0) + 1);
+    if ((perCat.get(k) ?? 0) >= LIST_MAX_PER_CATEGORY) continue;
+    out.push(c);
+    perCat.set(k, (perCat.get(k) ?? 0) + 1);
   }
-  for (const c of candidates) {
-    if (home.length + rest.length >= LIST_LIMIT) break;
-    if (used.has(c.spId)) continue;
-    const k = c.midCategory || c.mainCategory;
-    if ((listPerCat.get(k) ?? 0) >= LIST_MAX_PER_CATEGORY) continue;
-    rest.push(c);
-    used.add(c.spId);
-    listPerCat.set(k, (listPerCat.get(k) ?? 0) + 1);
-  }
-  return [...home, ...rest];
+  return out;
 }
 
 async function loadOffers(db: PrismaClient, chains: string[]): Promise<OfferRow[]> {
@@ -339,7 +297,7 @@ function toRow(c: Candidate, info: SpRow, chains: Map<string, ChainOffer>): TopD
   };
 }
 
-/** { nis: [...], leskovac: [...] } — the first 8 of each are the home. */
+/** { nis: [...], leskovac: [...] }, each from the biggest discount down. */
 export async function computeTopDiscountsByCity(
   db: PrismaClient,
   now: Date = new Date(),
@@ -363,6 +321,166 @@ export async function computeTopDiscountsByCity(
         return info && chainsOf ? toRow(c, info, chainsOf) : null;
       })
       .filter((r): r is TopDiscountRow => r != null);
+  }
+  return out;
+}
+
+/* ───────────────────────── „Najveća razlika u ceni” ───────────────────────── */
+
+/**
+ * Same product, different price in the city's chains, in dinars (stored as `priceDiffByCity`):
+ * - per chain its lowest ordinary price; a card-only akcija and an expired akcija (still at its
+ *   akcija price) do not count, and those offers are not on the card either;
+ * - at least 2 chains; difference = most expensive − cheapest;
+ * - at least 20 rsd and 10% of the higher price; the higher price at most 2.5× the lower one
+ *   (more is almost always a wrong match: another size, a multipack);
+ * - niche categories out; from the biggest difference down, at most 8 per category.
+ * The home's 8 are picked by the API (server/topDiscounts.ts), like „Najveći popusti danas”.
+ */
+const DIFF_MIN_RSD = 20;
+const DIFF_MIN_SHARE = 0.1;
+const DIFF_MAX_RATIO = 2.5;
+
+export type PriceDiffRow = Omit<TopDiscountRow, "topDiscount"> & {
+  priceDiff: { store: string; min: number; maxStore: string; max: number; diff: number };
+};
+
+type DiffCandidate = {
+  spId: number;
+  store: string;
+  min: number;
+  maxStore: string;
+  max: number;
+  diff: number;
+  chains: number;
+  mainCategory: string;
+  midCategory: string;
+};
+
+/** Pure: the city's products with their price difference (offers already limited to the city). */
+export function rankCityPriceDiffs(
+  offers: OfferRow[],
+  sp: Map<number, SpRow>,
+  today: string,
+): { candidates: DiffCandidate[]; byProduct: Map<number, Map<string, ChainOffer>> } {
+  const byProduct = new Map<number, Map<string, ChainOffer>>();
+  for (const row of offers) {
+    if (row.card) continue;
+    const price = parsePriceValue(row.price);
+    if (price <= 0) continue;
+    const before = row.before != null && row.before > price ? row.before : null;
+    const ends = isoDay(row.offerEndsOn);
+    if (before != null && ends != null && ends < today) continue;
+    let chains = byProduct.get(row.spId);
+    if (!chains) byProduct.set(row.spId, (chains = new Map()));
+    const key = norm(row.chain);
+    const prev = chains.get(key);
+    if (!prev || price < prev.price) chains.set(key, { row, price, before, regular: before ?? price });
+  }
+  const candidates: DiffCandidate[] = [];
+  for (const [spId, chains] of byProduct) {
+    if (chains.size < 2) continue;
+    const info = sp.get(spId);
+    if (!info) continue;
+    const main = norm(info.mainCategory);
+    const mid = norm(info.midCategory);
+    if (NICHE_MAIN.has(main) || NICHE_MID.has(mid)) continue;
+    const list = [...chains.values()].sort((a, b) => a.price - b.price);
+    const lo = list[0];
+    const hi = list[list.length - 1];
+    const diff = round2(hi.price - lo.price);
+    if (diff < DIFF_MIN_RSD || diff / hi.price < DIFF_MIN_SHARE) continue;
+    if (hi.price / lo.price > DIFF_MAX_RATIO) continue;
+    candidates.push({
+      spId,
+      store: lo.row.chain,
+      min: lo.price,
+      maxStore: hi.row.chain,
+      max: hi.price,
+      diff,
+      chains: chains.size,
+      mainCategory: main,
+      midCategory: mid,
+    });
+  }
+  candidates.sort((a, b) => b.diff - a.diff || b.chains - a.chains || a.spId - b.spId);
+  return { candidates, byProduct };
+}
+
+async function loadSpForDiff(db: PrismaClient, offers: OfferRow[]): Promise<Map<number, SpRow>> {
+  // Only products sold by 2+ of the chains can have a difference.
+  const chainsOf = new Map<number, Set<string>>();
+  for (const o of offers) {
+    let s = chainsOf.get(o.spId);
+    if (!s) chainsOf.set(o.spId, (s = new Set()));
+    s.add(norm(o.chain));
+  }
+  const ids = [...chainsOf.entries()].filter(([, s]) => s.size >= 2).map(([id]) => id);
+  const out = new Map<number, SpRow>();
+  for (let i = 0; i < ids.length; i += 5000) {
+    const part = await loadSp(db, ids.slice(i, i + 5000));
+    for (const [k, v] of part) out.set(k, v);
+  }
+  return out;
+}
+
+/** { nis: [...], leskovac: [...] }, each from the biggest difference down. */
+export async function computePriceDiffByCity(
+  db: PrismaClient,
+  now: Date = new Date(),
+): Promise<Record<string, PriceDiffRow[]>> {
+  const today = todayBelgrade(now);
+  const allChains = [...new Set(Object.values(TOP_DISCOUNT_CITY_CHAINS).flat())];
+  const offers = await loadOffers(db, allChains);
+  const sp = await loadSpForDiff(db, offers);
+  const out: Record<string, PriceDiffRow[]> = {};
+  for (const [city, chains] of Object.entries(TOP_DISCOUNT_CITY_CHAINS)) {
+    const keys = new Set(chains.map(norm));
+    const { candidates, byProduct } = rankCityPriceDiffs(
+      offers.filter((o) => keys.has(norm(o.chain))),
+      sp,
+      today,
+    );
+    const picked: DiffCandidate[] = [];
+    const perCat = new Map<string, number>();
+    for (const c of candidates) {
+      if (picked.length >= LIST_LIMIT) break;
+      const k = c.midCategory || c.mainCategory;
+      if ((perCat.get(k) ?? 0) >= LIST_MAX_PER_CATEGORY) continue;
+      picked.push(c);
+      perCat.set(k, (perCat.get(k) ?? 0) + 1);
+    }
+    out[city] = picked
+      .map((c): PriceDiffRow | null => {
+        const info = sp.get(c.spId);
+        const chainsOf = byProduct.get(c.spId);
+        if (!info || !chainsOf) return null;
+        // Only the offers counted: the card and the product page show the same prices.
+        const products: TopDiscountOfferRow[] = [...chainsOf.values()]
+          .map((o) => ({
+            id: o.row.offerId,
+            store: o.row.chain,
+            price: o.row.price,
+            priceBeforeDiscount: o.before,
+            image: o.row.image ?? "",
+            offerEndsOn: o.before != null ? o.row.offerEndsOn : null,
+          }))
+          .sort((a, b) => parsePriceValue(a.price) - parsePriceValue(b.price));
+        return {
+          id: info.id,
+          name: info.name,
+          image: info.image,
+          mainCategory: info.mainCategory,
+          midCategory: info.midCategory,
+          subCategory: info.subCategory,
+          brand: info.brand,
+          volume: info.volume,
+          attributes: info.attributes,
+          products,
+          priceDiff: { store: c.store, min: c.min, maxStore: c.maxStore, max: c.max, diff: c.diff },
+        };
+      })
+      .filter((r): r is PriceDiffRow => r != null);
   }
   return out;
 }

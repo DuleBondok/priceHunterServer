@@ -13,7 +13,12 @@ import path from "node:path";
 import { Prisma, PrismaClient } from "@prisma/client";
 
 import prisma from "./prismaClient";
-import { computeTopDiscountsByCity, type TopDiscountRow } from "./homeTopDiscounts";
+import {
+  computePriceDiffByCity,
+  computeTopDiscountsByCity,
+  type PriceDiffRow,
+  type TopDiscountRow,
+} from "./homeTopDiscounts";
 
 const HOME_POPULAR_AMONG_CUSTOMERS_IDS = [
   "48",
@@ -58,6 +63,8 @@ export type HomeShelvesSnapshot = {
   topDiscountsToday: HomeShelfProductRow[];
   /** „Najveći popusti danas” per city (homeTopDiscounts.ts); the first 8 are the home. */
   topDiscountsByCity?: Record<string, TopDiscountRow[]>;
+  /** „Najveća razlika u ceni” per city (homeTopDiscounts.ts). */
+  priceDiffByCity?: Record<string, PriceDiffRow[]>;
 };
 
 type SlimOffer = {
@@ -500,18 +507,27 @@ export async function computeHomeShelvesSnapshot(
     );
     return undefined;
   });
+  const priceDiffByCity = await computePriceDiffByCity(db).catch((err: unknown) => {
+    console.warn(
+      "[HOME_SHELVES] price differences by city skipped:",
+      err instanceof Error ? err.message : err,
+    );
+    return undefined;
+  });
   const snap: HomeShelvesSnapshot = {
     computedAt: new Date().toISOString(),
     popularAmongCustomers: pickOrdered(popularIds, byId),
     biggestSavings: pickOrdered(ranked.biggestSavings, byId),
     topDiscountsToday: pickOrdered(ranked.topDiscountsToday, byId),
     ...(topDiscountsByCity ? { topDiscountsByCity: jsonSafe(topDiscountsByCity) } : {}),
+    ...(priceDiffByCity ? { priceDiffByCity: jsonSafe(priceDiffByCity) } : {}),
   };
   console.log(
     `[HOME_SHELVES] computed in ${Date.now() - started}ms ` +
       `(offers=${offers.length}, popular=${snap.popularAmongCustomers.length}, ` +
       `savings=${snap.biggestSavings.length}, discounts=${snap.topDiscountsToday.length}, ` +
-      `byCity=${Object.entries(snap.topDiscountsByCity ?? {}).map(([c, l]) => `${c}:${l.length}`).join(",")})`,
+      `byCity=${Object.entries(snap.topDiscountsByCity ?? {}).map(([c, l]) => `${c}:${l.length}`).join(",")}, ` +
+      `diffByCity=${Object.entries(snap.priceDiffByCity ?? {}).map(([c, l]) => `${c}:${l.length}`).join(",")})`,
   );
   return snap;
 }
