@@ -20,6 +20,7 @@ import {
   type TopDiscountRow,
 } from "./homeTopDiscounts";
 import { computePostByCity, type PostRow } from "./homePost";
+import { computePopularRanked, type PopularRanked } from "./homePopular";
 
 const HOME_POPULAR_AMONG_CUSTOMERS_IDS = [
   "48",
@@ -68,6 +69,8 @@ export type HomeShelvesSnapshot = {
   priceDiffByCity?: Record<string, PriceDiffRow[]>;
   /** „Božićni post” per city (homePost.ts). */
   postByCity?: Record<string, PostRow[]>;
+  /** „Popularno među kupcima” from the scanned receipts (homePopular.ts), both cities. */
+  popularRanked?: PopularRanked[];
 };
 
 type SlimOffer = {
@@ -521,6 +524,10 @@ export async function computeHomeShelvesSnapshot(
     console.warn("[HOME_SHELVES] post by city skipped:", err instanceof Error ? err.message : err);
     return undefined;
   });
+  const popularRanked = await computePopularRanked(db).catch((err: unknown) => {
+    console.warn("[HOME_SHELVES] popular from receipts skipped:", err instanceof Error ? err.message : err);
+    return undefined;
+  });
   const snap: HomeShelvesSnapshot = {
     computedAt: new Date().toISOString(),
     popularAmongCustomers: pickOrdered(popularIds, byId),
@@ -529,6 +536,7 @@ export async function computeHomeShelvesSnapshot(
     ...(topDiscountsByCity ? { topDiscountsByCity: jsonSafe(topDiscountsByCity) } : {}),
     ...(priceDiffByCity ? { priceDiffByCity: jsonSafe(priceDiffByCity) } : {}),
     ...(postByCity ? { postByCity: jsonSafe(postByCity) } : {}),
+    ...(popularRanked ? { popularRanked } : {}),
   };
   console.log(
     `[HOME_SHELVES] computed in ${Date.now() - started}ms ` +
@@ -536,7 +544,8 @@ export async function computeHomeShelvesSnapshot(
       `savings=${snap.biggestSavings.length}, discounts=${snap.topDiscountsToday.length}, ` +
       `byCity=${Object.entries(snap.topDiscountsByCity ?? {}).map(([c, l]) => `${c}:${l.length}`).join(",")}, ` +
       `diffByCity=${Object.entries(snap.priceDiffByCity ?? {}).map(([c, l]) => `${c}:${l.length}`).join(",")}, ` +
-      `postByCity=${Object.entries(snap.postByCity ?? {}).map(([c, l]) => `${c}:${l.length}`).join(",")})`,
+      `postByCity=${Object.entries(snap.postByCity ?? {}).map(([c, l]) => `${c}:${l.length}`).join(",")}, ` +
+      `popularRanked=${snap.popularRanked?.length ?? 0})`,
   );
   return snap;
 }
