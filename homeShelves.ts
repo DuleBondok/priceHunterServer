@@ -19,6 +19,7 @@ import {
   type PriceDiffRow,
   type TopDiscountRow,
 } from "./homeTopDiscounts";
+import { computePostByCity, type PostRow } from "./homePost";
 
 const HOME_POPULAR_AMONG_CUSTOMERS_IDS = [
   "48",
@@ -65,6 +66,8 @@ export type HomeShelvesSnapshot = {
   topDiscountsByCity?: Record<string, TopDiscountRow[]>;
   /** „Najveća razlika u ceni” per city (homeTopDiscounts.ts). */
   priceDiffByCity?: Record<string, PriceDiffRow[]>;
+  /** „Božićni post” per city (homePost.ts). */
+  postByCity?: Record<string, PostRow[]>;
 };
 
 type SlimOffer = {
@@ -514,6 +517,10 @@ export async function computeHomeShelvesSnapshot(
     );
     return undefined;
   });
+  const postByCity = await computePostByCity(db).catch((err: unknown) => {
+    console.warn("[HOME_SHELVES] post by city skipped:", err instanceof Error ? err.message : err);
+    return undefined;
+  });
   const snap: HomeShelvesSnapshot = {
     computedAt: new Date().toISOString(),
     popularAmongCustomers: pickOrdered(popularIds, byId),
@@ -521,13 +528,15 @@ export async function computeHomeShelvesSnapshot(
     topDiscountsToday: pickOrdered(ranked.topDiscountsToday, byId),
     ...(topDiscountsByCity ? { topDiscountsByCity: jsonSafe(topDiscountsByCity) } : {}),
     ...(priceDiffByCity ? { priceDiffByCity: jsonSafe(priceDiffByCity) } : {}),
+    ...(postByCity ? { postByCity: jsonSafe(postByCity) } : {}),
   };
   console.log(
     `[HOME_SHELVES] computed in ${Date.now() - started}ms ` +
       `(offers=${offers.length}, popular=${snap.popularAmongCustomers.length}, ` +
       `savings=${snap.biggestSavings.length}, discounts=${snap.topDiscountsToday.length}, ` +
       `byCity=${Object.entries(snap.topDiscountsByCity ?? {}).map(([c, l]) => `${c}:${l.length}`).join(",")}, ` +
-      `diffByCity=${Object.entries(snap.priceDiffByCity ?? {}).map(([c, l]) => `${c}:${l.length}`).join(",")})`,
+      `diffByCity=${Object.entries(snap.priceDiffByCity ?? {}).map(([c, l]) => `${c}:${l.length}`).join(",")}, ` +
+      `postByCity=${Object.entries(snap.postByCity ?? {}).map(([c, l]) => `${c}:${l.length}`).join(",")})`,
   );
   return snap;
 }
