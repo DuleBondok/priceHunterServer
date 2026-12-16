@@ -7,6 +7,7 @@ import prisma from "./prismaClient";
 import { scraperProcessEnv } from "./scrapers/puppeteerEnv";
 import { refreshHomeShelvesAfterScrape } from "./homeShelves";
 import { runMaxiPriceListSync } from "./scrapers/maxiPriceListSync";
+import { runLeonPriceListSync } from "./scrapers/leonPriceListSync";
 import { applyManualPromos } from "./scrapers/applyManualPromos";
 
 type StepStatus = "success" | "failed";
@@ -18,7 +19,8 @@ export type ScrapeStore =
   | "DIS"
   | "Univerexport"
   | "AS"
-  | "Zlatan Trag";
+  | "Zlatan Trag"
+  | "Leon";
 
 export type ScrapeRunStep = {
   store: ScrapeStore;
@@ -120,6 +122,11 @@ const SCRAPER_STEPS: Array<{
     command: "npx",
     args: ["ts-node", "scrapers/zlatanTragCompleteScraper.ts"],
   },
+  {
+    store: "Leon",
+    command: "npx",
+    args: ["ts-node", "scrapers/leonCompleteScraper.ts"],
+  },
 ];
 
 const STORE_ALIASES: Record<string, ScrapeStore> = {
@@ -131,6 +138,7 @@ const STORE_ALIASES: Record<string, ScrapeStore> = {
   "zlatan trag": "Zlatan Trag",
   zlatantrag: "Zlatan Trag",
   zlatan: "Zlatan Trag",
+  leon: "Leon",
 };
 
 export function listCompleteScraperStores(): Array<{
@@ -196,6 +204,7 @@ const STEP_TIMEOUT_MIN: Record<string, number> = {
   Univerexport: 20,
   AS: 20,
   "Zlatan Trag": 30,
+  Leon: 25,
 };
 
 function stepTimeoutMs(store: ScrapeStore): number {
@@ -403,6 +412,7 @@ function extractFinalInfoFromLogs(
   const zlatanTragCollected = joined.match(
     /\[Zlatan Trag\]\s*Total collected:\s*(\d+)/i,
   );
+  const leonCollected = joined.match(/\[Leon\]\s*Total collected:\s*(\d+)/i);
 
   const info: {
     scraped?: number;
@@ -474,6 +484,10 @@ function extractFinalInfoFromLogs(
 
   if (info.scraped == null && zlatanTragCollected) {
     info.scraped = Number(zlatanTragCollected[1]);
+  }
+
+  if (info.scraped == null && leonCollected) {
+    info.scraped = Number(leonCollected[1]);
   }
 
   if (
@@ -734,6 +748,14 @@ export async function runAllCompleteScrapers(
         await runMaxiPriceListSync({ write: true });
       } catch (err) {
         console.error("[MAXI-CSV] Greska, ostaju cene sa sajta:", err instanceof Error ? err.message : err);
+      }
+    }
+    // Leon: redovna cena i kraj akcije iz zvanicnog cenovnika (cena ostaje iz Leon API-ja).
+    if (stepsToRun.some((s) => s.store === "Leon")) {
+      try {
+        await runLeonPriceListSync({ write: true });
+      } catch (err) {
+        console.error("[LEON-CSV] Greska, bez precrtanih cena:", err instanceof Error ? err.message : err);
       }
     }
     // Rucne akcijske cene iz admina (katalog, Moj Maxi) ponovo preko cena koje je scraper upisao.
