@@ -6,6 +6,7 @@ import { Prisma } from "@prisma/client";
 import prisma from "./prismaClient";
 import { scraperProcessEnv } from "./scrapers/puppeteerEnv";
 import { refreshHomeShelvesAfterScrape } from "./homeShelves";
+import { refreshCategoryPicksAfterScrape } from "./homeCategoryPicks";
 import { runMaxiPriceListSync } from "./scrapers/maxiPriceListSync";
 import { runLeonPriceListSync } from "./scrapers/leonPriceListSync";
 import { applyManualPromos } from "./scrapers/applyManualPromos";
@@ -801,6 +802,7 @@ export async function runAllCompleteScrapers(
     return { ok: false, reason: "Unhandled run failure", run: failedRun };
   } finally {
     await refreshHomeShelvesAfterScrape();
+    await refreshCategoryPicksAfterScrape();
     isRunInProgress = false;
     activeRunLiveState = null;
   }

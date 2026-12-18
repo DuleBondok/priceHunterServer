@@ -69,7 +69,7 @@ export type TopDiscountRow = {
   topDiscount: { store: string; pct: number; card: boolean; regularCorrected: boolean };
 };
 
-type OfferRow = {
+export type OfferRow = {
   offerId: number;
   spId: number;
   chain: string;
@@ -80,7 +80,7 @@ type OfferRow = {
   image: string | null;
 };
 
-type SpRow = {
+export type SpRow = {
   id: number;
   name: string;
   image: string | null;
@@ -113,7 +113,7 @@ function isoDay(raw: string | null | undefined): string | null {
   return m ? `${m[1]}-${m[2]}-${m[3]}` : null;
 }
 
-function todayBelgrade(now: Date = new Date()): string {
+export function todayBelgrade(now: Date = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Belgrade" }).format(now);
 }
 
@@ -125,7 +125,7 @@ function median(values: number[]): number | null {
 }
 
 /** One chain's offer for a product, as counted. */
-type ChainOffer = {
+export type ChainOffer = {
   row: OfferRow;
   price: number;
   /** Akcija regular price, only when the akcija is live. */
@@ -154,6 +154,8 @@ export function rankCityCandidates(
   offers: OfferRow[],
   sp: Map<number, SpRow>,
   today: string,
+  /** keepNiche: a category page (homeCategoryPicks.ts) keeps babies, pets, alcohol... */
+  opts: { keepNiche?: boolean } = {},
 ): { candidates: Candidate[]; byProduct: Map<number, Map<string, ChainOffer>> } {
   const byProduct = new Map<number, Map<string, ChainOffer>>();
   for (const row of offers) {
@@ -181,7 +183,7 @@ export function rankCityCandidates(
     if (!info) continue;
     const main = norm(info.mainCategory);
     const mid = norm(info.midCategory);
-    if (NICHE_MAIN.has(main) || NICHE_MID.has(mid)) continue;
+    if (!opts.keepNiche && (NICHE_MAIN.has(main) || NICHE_MID.has(mid))) continue;
     // Only the cheapest price in the city counts (an ordinary one before a card-only one at the
     // same price), and it must be an akcija: the card and the product's page then show the same
     // store, price, regular price and discount. A bigger akcija at a higher price does not count.
@@ -236,7 +238,7 @@ export function pickWithVariety(candidates: Candidate[]): Candidate[] {
   return out;
 }
 
-async function loadOffers(db: PrismaClient, chains: string[]): Promise<OfferRow[]> {
+export async function loadOffers(db: PrismaClient, chains: string[]): Promise<OfferRow[]> {
   const wanted = [...new Set(chains.map((c) => c.trim().toLowerCase()))];
   if (wanted.length === 0) return [];
   return db.$queryRaw<OfferRow[]>(Prisma.sql`
@@ -256,7 +258,7 @@ async function loadOffers(db: PrismaClient, chains: string[]): Promise<OfferRow[
   `);
 }
 
-async function loadSp(db: PrismaClient, ids: number[]): Promise<Map<number, SpRow>> {
+export async function loadSp(db: PrismaClient, ids: number[]): Promise<Map<number, SpRow>> {
   if (ids.length === 0) return new Map();
   const rows = await db.$queryRaw<SpRow[]>(Prisma.sql`
     SELECT id, name, image, "mainCategory", "midCategory", "subCategory", brand, volume, attributes
@@ -267,7 +269,7 @@ async function loadSp(db: PrismaClient, ids: number[]): Promise<Map<number, SpRo
 }
 
 /** Product card for the app: only this city's chains, the akcija's regular price as counted. */
-function toRow(c: Candidate, info: SpRow, chains: Map<string, ChainOffer>): TopDiscountRow {
+export function toRow(c: Candidate, info: SpRow, chains: Map<string, ChainOffer>): TopDiscountRow {
   const products: TopDiscountOfferRow[] = [...chains.values()]
     .map((o) => {
       const isRanked = norm(o.row.chain) === norm(c.chain);
