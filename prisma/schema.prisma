@@ -91,7 +91,7 @@ model Store {
   longitude    Float
   address      String
   city         String
-  /// Chain object code. Zlatan Trag: `org` on proveracena.zlatantrag.rs.
+  /// Chain object code. Zlatan Trag: `org` on proveracena; Leon: cenovnik object #.
   /// Join to StoreLocationPrice on (name, storeCode).
   storeCode    String?
   /// Weekly opening hours as JSON. Keys: mon..sun.
@@ -391,7 +391,7 @@ model ScrapeRunRecord {
 model StoreLocationPrice {
   id                  Int      @id @default(autoincrement())
   store               String
-  /// Chain's own object code (Zlatan Trag: `org` query param).
+  /// Chain's own object code (Zlatan Trag: `org`; Leon: cenovnik object #).
   storeCode           String
   normalizedName      String
   name                String
