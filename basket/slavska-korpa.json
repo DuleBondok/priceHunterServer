@@ -1,12 +1,12 @@
 {
   "slug": "slavska-korpa",
-  "name": "Slavska korpa",
+  "name": "Posna korpa",
   "nearTieThresholdRsd": 50,
   "badgeMinDiscountPct": 5,
   "event": { "label": "Sv. Nikola", "labelGenitive": "Sv. Nikole", "date": "2026-12-19" },
   "variants": [
-    { "key": "do-10", "label": "do 10 gostiju", "shortLabel": "do 10" },
-    { "key": "10-20", "label": "10–20 gostiju", "shortLabel": "10–20", "default": true },
+    { "key": "do-10", "label": "do 10 gostiju", "shortLabel": "do 10", "default": true },
+    { "key": "10-20", "label": "10–20 gostiju", "shortLabel": "10–20" },
     { "key": "20-plus", "label": "20+ gostiju", "shortLabel": "20+" }
   ],
   "cities": {
