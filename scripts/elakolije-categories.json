@@ -1,0 +1,1497 @@
+[
+  {
+    "sifkla": "1000110",
+    "url": "https://elakolije.rs/1000110/polica/tradicionalno-voce",
+    "label": "TRADICIONALNO VOĆE"
+  },
+  {
+    "sifkla": "1000120",
+    "url": "https://elakolije.rs/1000120/polica/juzno-voce",
+    "label": "JUŽNO VOĆE"
+  },
+  {
+    "sifkla": "1000130",
+    "url": "https://elakolije.rs/1000130/polica/citrusi-",
+    "label": "CITRUSI"
+  },
+  {
+    "sifkla": "1000210",
+    "url": "https://elakolije.rs/1000210/polica/sveze-povrce",
+    "label": "SVEŽE POVRĆE"
+  },
+  {
+    "sifkla": "1000410",
+    "url": "https://elakolije.rs/1000410/polica/suvo-grozdje",
+    "label": "SUVO GROŽĐE"
+  },
+  {
+    "sifkla": "1000420",
+    "url": "https://elakolije.rs/1000420/polica/suve-sljive",
+    "label": "SUVE ŠLJIVE"
+  },
+  {
+    "sifkla": "1000430",
+    "url": "https://elakolije.rs/1000430/polica/ostalo-suvo-voce-",
+    "label": "OSTALO SUVO VOĆE"
+  },
+  {
+    "sifkla": "2000110",
+    "url": "https://elakolije.rs/2000110/polica/hleb",
+    "label": "HLEB"
+  },
+  {
+    "sifkla": "2000125",
+    "url": "https://elakolije.rs/2000125/polica/tost--dvopek--grisine",
+    "label": "TOST DVOPEK GRISINE"
+  },
+  {
+    "sifkla": "2000140",
+    "url": "https://elakolije.rs/2000140/polica/razne-vrste-peciva-",
+    "label": "RAZNE VRSTE PECIVA"
+  },
+  {
+    "sifkla": "2000220",
+    "url": "https://elakolije.rs/2000220/polica/kolaci-pakovani-i-komadni-",
+    "label": "KOLAČI PAKOVANI I KOMADNI"
+  },
+  {
+    "sifkla": "2000310",
+    "url": "https://elakolije.rs/2000310/polica/sveze-meso",
+    "label": "SVEŽE MESO"
+  },
+  {
+    "sifkla": "2000410",
+    "url": "https://elakolije.rs/2000410/polica/dimljeno-i-suhomesnato",
+    "label": "DIMLJENO I SUHOMESNATO"
+  },
+  {
+    "sifkla": "2000420",
+    "url": "https://elakolije.rs/2000420/polica/virsle-i-kobasice",
+    "label": "VIRŠLE I KOBASICE"
+  },
+  {
+    "sifkla": "2000425",
+    "url": "https://elakolije.rs/2000425/polica/salame",
+    "label": "SALAME"
+  },
+  {
+    "sifkla": "2000435",
+    "url": "https://elakolije.rs/2000435/polica/slanina-cvarci--mast",
+    "label": "SLANINA ČVARCI MAST"
+  },
+  {
+    "sifkla": "2000440",
+    "url": "https://elakolije.rs/2000440/polica/vakuum-i-slajs-proizvodi",
+    "label": "VAKUUM I SLAJS PROIZVODI"
+  },
+  {
+    "sifkla": "3000110",
+    "url": "https://elakolije.rs/3000110/polica/mleko-kravlje-sveze",
+    "label": "MLEKO KRAVLJE SVEŽE"
+  },
+  {
+    "sifkla": "3000120",
+    "url": "https://elakolije.rs/3000120/polica/mleko-kravlje-dugotrajno",
+    "label": "MLEKO KRAVLJE DUGOTRAJNO"
+  },
+  {
+    "sifkla": "3000135",
+    "url": "https://elakolije.rs/3000135/polica/mleko-cokoladno",
+    "label": "MLEKO ČOKOLADNO"
+  },
+  {
+    "sifkla": "3000190",
+    "url": "https://elakolije.rs/3000190/polica/ostali-napici-od-mleka",
+    "label": "OSTALI NAPICI OD MLEKA"
+  },
+  {
+    "sifkla": "3000210",
+    "url": "https://elakolije.rs/3000210/polica/jogurt-",
+    "label": "JOGURT"
+  },
+  {
+    "sifkla": "3000220",
+    "url": "https://elakolije.rs/3000220/polica/jogurt-vocni",
+    "label": "JOGURT VOĆNI"
+  },
+  {
+    "sifkla": "3000225",
+    "url": "https://elakolije.rs/3000225/polica/kefir",
+    "label": "KEFIR"
+  },
+  {
+    "sifkla": "3000230",
+    "url": "https://elakolije.rs/3000230/polica/kiselo-mleko-",
+    "label": "KISELO MLEKO"
+  },
+  {
+    "sifkla": "3000310",
+    "url": "https://elakolije.rs/3000310/polica/puding-i-sutlijas",
+    "label": "PUDING I SUTLIJAŠ"
+  },
+  {
+    "sifkla": "3000315",
+    "url": "https://elakolije.rs/3000315/polica/milk-sejk",
+    "label": "MILK ŠEJK"
+  },
+  {
+    "sifkla": "3000410",
+    "url": "https://elakolije.rs/3000410/polica/kisela-pavlaka",
+    "label": "KISELA PAVLAKA"
+  },
+  {
+    "sifkla": "3000420",
+    "url": "https://elakolije.rs/3000420/polica/mileram",
+    "label": "MILERAM"
+  },
+  {
+    "sifkla": "3000425",
+    "url": "https://elakolije.rs/3000425/polica/paprika-u-pavlaci",
+    "label": "PAPRIKA U PAVLACI"
+  },
+  {
+    "sifkla": "3000430",
+    "url": "https://elakolije.rs/3000430/polica/slatka-pavlaka-i-pavlaka-za-kuvanje-",
+    "label": "SLATKA PAVLAKA I PAVLAKA ZA KUVANJE"
+  },
+  {
+    "sifkla": "3000510",
+    "url": "https://elakolije.rs/3000510/polica/beli-i-mladi-sir",
+    "label": "BELI I MLADI SIR"
+  },
+  {
+    "sifkla": "3000515",
+    "url": "https://elakolije.rs/3000515/polica/polutvrdi-sir",
+    "label": "POLUTVRDI SIR"
+  },
+  {
+    "sifkla": "3000520",
+    "url": "https://elakolije.rs/3000520/polica/tvrdi-sir",
+    "label": "TVRDI SIR"
+  },
+  {
+    "sifkla": "3000525",
+    "url": "https://elakolije.rs/3000525/polica/topljeni-sir",
+    "label": "TOPLJENI SIR"
+  },
+  {
+    "sifkla": "3000530",
+    "url": "https://elakolije.rs/3000530/polica/mesoviti-proizvodi",
+    "label": "MEŠOVITI PROIZVODI"
+  },
+  {
+    "sifkla": "3000535",
+    "url": "https://elakolije.rs/3000535/polica/sirni-namazi",
+    "label": "SIRNI NAMAZI"
+  },
+  {
+    "sifkla": "3000590",
+    "url": "https://elakolije.rs/3000590/polica/ostale-vrste-sira",
+    "label": "OSTALE VRSTE SIRA"
+  },
+  {
+    "sifkla": "3000610",
+    "url": "https://elakolije.rs/3000610/polica/jaja-kokosija",
+    "label": "JAJA KOKOŠIJA"
+  },
+  {
+    "sifkla": "3000710",
+    "url": "https://elakolije.rs/3000710/polica/sveze-kore",
+    "label": "SVEZE KORE"
+  },
+  {
+    "sifkla": "3000715",
+    "url": "https://elakolije.rs/3000715/polica/podloge-za-picu-i-tortilje-",
+    "label": "PODLOGE ZA PICU I TORTILJE"
+  },
+  {
+    "sifkla": "3000725",
+    "url": "https://elakolije.rs/3000725/polica/svez-kvasac-",
+    "label": "SVEŽ KVASAC"
+  },
+  {
+    "sifkla": "3000810",
+    "url": "https://elakolije.rs/3000810/polica/majonez-",
+    "label": "MAJONEZ"
+  },
+  {
+    "sifkla": "3000820",
+    "url": "https://elakolije.rs/3000820/polica/senf-",
+    "label": "SENF"
+  },
+  {
+    "sifkla": "3000825",
+    "url": "https://elakolije.rs/3000825/polica/ren-",
+    "label": "REN"
+  },
+  {
+    "sifkla": "3000910",
+    "url": "https://elakolije.rs/3000910/polica/margarin",
+    "label": "MARGARIN"
+  },
+  {
+    "sifkla": "3000920",
+    "url": "https://elakolije.rs/3000920/polica/maslac-",
+    "label": "MASLAC"
+  },
+  {
+    "sifkla": "4000110",
+    "url": "https://elakolije.rs/4000110/polica/suncokretovo-ulje",
+    "label": "SUNCOKRETOVO ULJE"
+  },
+  {
+    "sifkla": "4000115",
+    "url": "https://elakolije.rs/4000115/polica/maslinovo-ulje",
+    "label": "MASLINOVO ULJE"
+  },
+  {
+    "sifkla": "4000120",
+    "url": "https://elakolije.rs/4000120/polica/biljna-ulja-ostala",
+    "label": "BILJNA ULJA OSTALA"
+  },
+  {
+    "sifkla": "4000210",
+    "url": "https://elakolije.rs/4000210/polica/alkoholno-sirce",
+    "label": "ALKOHOLNO SIRĆE"
+  },
+  {
+    "sifkla": "4000215",
+    "url": "https://elakolije.rs/4000215/polica/vocno-sirce",
+    "label": "VOĆNO SIRĆE"
+  },
+  {
+    "sifkla": "4000310",
+    "url": "https://elakolije.rs/4000310/polica/brasno-psenicno",
+    "label": "BRAŠNO PŠENIČNO"
+  },
+  {
+    "sifkla": "4000320",
+    "url": "https://elakolije.rs/4000320/polica/brasno-kukuruzno",
+    "label": "BRAŠNO KUKURUZNO"
+  },
+  {
+    "sifkla": "4000325",
+    "url": "https://elakolije.rs/4000325/polica/integralno-heljdino-i-crno-brasno",
+    "label": "INTEGRALNO HELJDINO I CRNO BRAŠNO"
+  },
+  {
+    "sifkla": "4000330",
+    "url": "https://elakolije.rs/4000330/polica/griz",
+    "label": "GRIZ"
+  },
+  {
+    "sifkla": "4000390",
+    "url": "https://elakolije.rs/4000390/polica/ostalo-brasno-i-griz",
+    "label": "OSTALO BRAŠNO I GRIZ"
+  },
+  {
+    "sifkla": "4000410",
+    "url": "https://elakolije.rs/4000410/polica/kukuruzna-palenta-",
+    "label": "KUKURUZNA PALENTA"
+  },
+  {
+    "sifkla": "4000415",
+    "url": "https://elakolije.rs/4000415/polica/integralna-palenta",
+    "label": "INTEGRALNA PALENTA"
+  },
+  {
+    "sifkla": "4000425",
+    "url": "https://elakolije.rs/4000425/polica/prezla-",
+    "label": "PREZLA"
+  },
+  {
+    "sifkla": "4000510",
+    "url": "https://elakolije.rs/4000510/polica/secer",
+    "label": "ŠEĆER"
+  },
+  {
+    "sifkla": "4000520",
+    "url": "https://elakolije.rs/4000520/polica/so",
+    "label": "SO"
+  },
+  {
+    "sifkla": "4000610",
+    "url": "https://elakolije.rs/4000610/polica/pirinac",
+    "label": "PIRINAČ"
+  },
+  {
+    "sifkla": "4000615",
+    "url": "https://elakolije.rs/4000615/polica/zitarice",
+    "label": "ŽITARICE"
+  },
+  {
+    "sifkla": "4000710",
+    "url": "https://elakolije.rs/4000710/polica/testenina",
+    "label": "TESTENINA"
+  },
+  {
+    "sifkla": "4000725",
+    "url": "https://elakolije.rs/4000725/polica/instant-paste-i-nudle-",
+    "label": "INSTANT PASTE I NUDLE"
+  },
+  {
+    "sifkla": "4000810",
+    "url": "https://elakolije.rs/4000810/polica/sosevi",
+    "label": "SOSEVI"
+  },
+  {
+    "sifkla": "4000820",
+    "url": "https://elakolije.rs/4000820/polica/prelivi",
+    "label": "PRELIVI"
+  },
+  {
+    "sifkla": "4000910",
+    "url": "https://elakolije.rs/4000910/polica/bistre-supe",
+    "label": "BISTRE SUPE"
+  },
+  {
+    "sifkla": "4000915",
+    "url": "https://elakolije.rs/4000915/polica/krem-supe",
+    "label": "KREM SUPE"
+  },
+  {
+    "sifkla": "4000920",
+    "url": "https://elakolije.rs/4000920/polica/paradajz-supe",
+    "label": "PARADAJZ SUPE"
+  },
+  {
+    "sifkla": "4000925",
+    "url": "https://elakolije.rs/4000925/polica/supe-za-decu",
+    "label": "SUPE ZA DECU"
+  },
+  {
+    "sifkla": "4000930",
+    "url": "https://elakolije.rs/4000930/polica/posne-supe",
+    "label": "POSNE SUPE"
+  },
+  {
+    "sifkla": "4000935",
+    "url": "https://elakolije.rs/4000935/polica/paradajz-corbe-i-ostale-corbe",
+    "label": "PARADAJZ ČORBE I OSTALE ČORBE"
+  },
+  {
+    "sifkla": "4000940",
+    "url": "https://elakolije.rs/4000940/polica/instant-supe-i-knedle",
+    "label": "INSTANT SUPE I KNEDLE"
+  },
+  {
+    "sifkla": "4000945",
+    "url": "https://elakolije.rs/4000945/polica/supe-u-kocki",
+    "label": "SUPE U KOCKI"
+  },
+  {
+    "sifkla": "4001010",
+    "url": "https://elakolije.rs/4001010/polica/biber",
+    "label": "BIBER"
+  },
+  {
+    "sifkla": "4001015",
+    "url": "https://elakolije.rs/4001015/polica/mlevena-i-tucana-paprika",
+    "label": "MLEVENA I TUCANA PAPRIKA"
+  },
+  {
+    "sifkla": "4001020",
+    "url": "https://elakolije.rs/4001020/polica/zacini-i-dodaci-jelima",
+    "label": "ZAČINI I DODACI JELIMA"
+  },
+  {
+    "sifkla": "4001025",
+    "url": "https://elakolije.rs/4001025/polica/tradicionalni-zacini",
+    "label": "TRADICIONALNI ZAČINI"
+  },
+  {
+    "sifkla": "4001035",
+    "url": "https://elakolije.rs/4001035/polica/soda-bikarbona-i-konzervansi-",
+    "label": "SODA BIKARBONA I KONZERVANSI"
+  },
+  {
+    "sifkla": "4001040",
+    "url": "https://elakolije.rs/4001040/polica/limuntus-i-vinobran",
+    "label": "LIMUNTUS I VINOBRAN"
+  },
+  {
+    "sifkla": "4001110",
+    "url": "https://elakolije.rs/4001110/polica/kecap",
+    "label": "KEČAP"
+  },
+  {
+    "sifkla": "4001120",
+    "url": "https://elakolije.rs/4001120/polica/paradajz-sok-",
+    "label": "PARADAJZ SOK"
+  },
+  {
+    "sifkla": "4001125",
+    "url": "https://elakolije.rs/4001125/polica/pasirani-paradajz-i-pelat",
+    "label": "PASIRANI PARADAJZ I PELAT"
+  },
+  {
+    "sifkla": "4001210",
+    "url": "https://elakolije.rs/4001210/polica/ukrasi-arome-i-boje",
+    "label": "UKRASI AROME I BOJE"
+  },
+  {
+    "sifkla": "4001215",
+    "url": "https://elakolije.rs/4001215/polica/gotove-smese",
+    "label": "GOTOVE SMESE"
+  },
+  {
+    "sifkla": "4001220",
+    "url": "https://elakolije.rs/4001220/polica/mleko-u-prahu",
+    "label": "MLEKO U PRAHU"
+  },
+  {
+    "sifkla": "4001225",
+    "url": "https://elakolije.rs/4001225/polica/slag-i-drugi-dodaci-za-pripremu-kolaca",
+    "label": "ŠLAG I DRUGI DODACI ZA PRIPREMU KOLAČA"
+  },
+  {
+    "sifkla": "4001230",
+    "url": "https://elakolije.rs/4001230/polica/puding",
+    "label": "PUDING"
+  },
+  {
+    "sifkla": "4001240",
+    "url": "https://elakolije.rs/4001240/polica/kore-za-torte-i-kolace",
+    "label": "KORE ZA TORTE I KOLAČE"
+  },
+  {
+    "sifkla": "4001245",
+    "url": "https://elakolije.rs/4001245/polica/oblatne--korneti--i-korpice",
+    "label": "OBLATNE KORNETI I KORPICE"
+  },
+  {
+    "sifkla": "5000215",
+    "url": "https://elakolije.rs/5000215/polica/biljni-napici",
+    "label": "BILJNI NAPICI"
+  },
+  {
+    "sifkla": "5000410",
+    "url": "https://elakolije.rs/5000410/polica/organsko-ulje",
+    "label": "ORGANSKO ULJE"
+  },
+  {
+    "sifkla": "5000415",
+    "url": "https://elakolije.rs/5000415/polica/organsko-sirce",
+    "label": "ORGANSKO SIRĆE"
+  },
+  {
+    "sifkla": "5000465",
+    "url": "https://elakolije.rs/5000465/polica/organske-kase-i-pahuljice",
+    "label": "ORGANSKE KAŠE I PAHULJICE"
+  },
+  {
+    "sifkla": "5000470",
+    "url": "https://elakolije.rs/5000470/polica/organske-zitarice",
+    "label": "ORGANSKE ŽITARICE"
+  },
+  {
+    "sifkla": "5000475",
+    "url": "https://elakolije.rs/5000475/polica/organski-pekmez-dzem-i-slatko",
+    "label": "ORGANSKI PEKMEZ DŽEM I SLATKO"
+  },
+  {
+    "sifkla": "5000620",
+    "url": "https://elakolije.rs/5000620/polica/zitarice-i-mahunarke",
+    "label": "ŽITARICE I MAHUNARKE"
+  },
+  {
+    "sifkla": "5000625",
+    "url": "https://elakolije.rs/5000625/polica/zasladjivaci-i-seceri",
+    "label": "ZASLAĐIVAČI I ŠEĆERI"
+  },
+  {
+    "sifkla": "5000715",
+    "url": "https://elakolije.rs/5000715/polica/mekinje-",
+    "label": "MEKINJE"
+  },
+  {
+    "sifkla": "5000720",
+    "url": "https://elakolije.rs/5000720/polica/pahuljice-ovsene-kase-i-pirei",
+    "label": "PAHULJICE OVSENE KAŠE I PIREI"
+  },
+  {
+    "sifkla": "5000825",
+    "url": "https://elakolije.rs/5000825/polica/vocni-i-krem-namazi-",
+    "label": "VOĆNI I KREM NAMAZI"
+  },
+  {
+    "sifkla": "5000830",
+    "url": "https://elakolije.rs/5000830/polica/mesoviti-proizvodi",
+    "label": "MEŠOVITI PROIZVODI"
+  },
+  {
+    "sifkla": "5000910",
+    "url": "https://elakolije.rs/5000910/polica/integralni-i-hrono-keks",
+    "label": "INTEGRALNI I HRONO KEKS"
+  },
+  {
+    "sifkla": "5000915",
+    "url": "https://elakolije.rs/5000915/polica/integralne-plocice-i-slanisi",
+    "label": "INTEGRALNE PLOČICE I SLANIŠI"
+  },
+  {
+    "sifkla": "5000920",
+    "url": "https://elakolije.rs/5000920/polica/ekspandirani-proizvodi",
+    "label": "EKSPANDIRANI PROIZVODI"
+  },
+  {
+    "sifkla": "5000925",
+    "url": "https://elakolije.rs/5000925/polica/slatkisi-bez-secera",
+    "label": "SLATKIŠI BEZ ŠEĆERA"
+  },
+  {
+    "sifkla": "6000110",
+    "url": "https://elakolije.rs/6000110/polica/smrznuto-voce",
+    "label": "SMRZNUTO VOĆE"
+  },
+  {
+    "sifkla": "6000115",
+    "url": "https://elakolije.rs/6000115/polica/smrznuto-povrce",
+    "label": "SMRZNUTO POVRĆE"
+  },
+  {
+    "sifkla": "6000210",
+    "url": "https://elakolije.rs/6000210/polica/smrznute-knedle--testo-i-peciva",
+    "label": "SMRZNUTE KNEDLE TESTO I PECIVA"
+  },
+  {
+    "sifkla": "6000215",
+    "url": "https://elakolije.rs/6000215/polica/smrznuto-testo-razno",
+    "label": "SMRZNUTO TESTO RAZNO"
+  },
+  {
+    "sifkla": "6000220",
+    "url": "https://elakolije.rs/6000220/polica/smrznuti-burek",
+    "label": "SMRZNUTI BUREK"
+  },
+  {
+    "sifkla": "6000225",
+    "url": "https://elakolije.rs/6000225/polica/smrznuta-pita",
+    "label": "SMRZNUTA PITA"
+  },
+  {
+    "sifkla": "6000230",
+    "url": "https://elakolije.rs/6000230/polica/podloge-za-picu-i-smrznuta-pica",
+    "label": "PODLOGE ZA PICU I SMRZNUTA PICA"
+  },
+  {
+    "sifkla": "6000290",
+    "url": "https://elakolije.rs/6000290/polica/ostala-smrznuta-testa-i-peciva",
+    "label": "OSTALA SMRZNUTA TESTA I PECIVA"
+  },
+  {
+    "sifkla": "6000310",
+    "url": "https://elakolije.rs/6000310/polica/sladoledi",
+    "label": "SLADOLEDI"
+  },
+  {
+    "sifkla": "6000410",
+    "url": "https://elakolije.rs/6000410/polica/pileci-program",
+    "label": "PILEĆI PROGRAM"
+  },
+  {
+    "sifkla": "6000435",
+    "url": "https://elakolije.rs/6000435/polica/morska-riba-i-plodovi-mora",
+    "label": "MORSKA RIBA I PLODOVI MORA"
+  },
+  {
+    "sifkla": "6000440",
+    "url": "https://elakolije.rs/6000440/polica/panirana-i-dimljena-riba",
+    "label": "PANIRANA I DIMLJENA RIBA"
+  },
+  {
+    "sifkla": "6000510",
+    "url": "https://elakolije.rs/6000510/polica/gotova-jela-",
+    "label": "GOTOVA JELA"
+  },
+  {
+    "sifkla": "6000610",
+    "url": "https://elakolije.rs/6000610/polica/kisela-paprika-i-feferone-",
+    "label": "KISELA PAPRIKA I FEFERONE"
+  },
+  {
+    "sifkla": "6000615",
+    "url": "https://elakolije.rs/6000615/polica/ajvar",
+    "label": "AJVAR"
+  },
+  {
+    "sifkla": "6000620",
+    "url": "https://elakolije.rs/6000620/polica/cvekla-i-mesana-salata",
+    "label": "CVEKLA I MEŠANA SALATA"
+  },
+  {
+    "sifkla": "6000625",
+    "url": "https://elakolije.rs/6000625/polica/kiseli-krastavci",
+    "label": "KISELI KRASTAVCI"
+  },
+  {
+    "sifkla": "6000630",
+    "url": "https://elakolije.rs/6000630/polica/masline",
+    "label": "MASLINE"
+  },
+  {
+    "sifkla": "6000635",
+    "url": "https://elakolije.rs/6000635/polica/sampinjoni",
+    "label": "ŠAMPINJONI"
+  },
+  {
+    "sifkla": "6000690",
+    "url": "https://elakolije.rs/6000690/polica/ostalo-povrce",
+    "label": "OSTALO POVRĆE"
+  },
+  {
+    "sifkla": "6000710",
+    "url": "https://elakolije.rs/6000710/polica/kompot--ananas",
+    "label": "KOMPOT ANANAS"
+  },
+  {
+    "sifkla": "6000715",
+    "url": "https://elakolije.rs/6000715/polica/kompot--breskva",
+    "label": "KOMPOT BRESKVA"
+  },
+  {
+    "sifkla": "6000810",
+    "url": "https://elakolije.rs/6000810/polica/marmelade-",
+    "label": "MARMELADE"
+  },
+  {
+    "sifkla": "6000815",
+    "url": "https://elakolije.rs/6000815/polica/pekmezi-",
+    "label": "PEKMEZI"
+  },
+  {
+    "sifkla": "6000820",
+    "url": "https://elakolije.rs/6000820/polica/dzemovi",
+    "label": "DŽEMOVI"
+  },
+  {
+    "sifkla": "6000910",
+    "url": "https://elakolije.rs/6000910/polica/med-",
+    "label": "MED"
+  },
+  {
+    "sifkla": "6001010",
+    "url": "https://elakolije.rs/6001010/polica/mesni-narezak-u-konzervi",
+    "label": "MESNI NAREZAK U KONZERVI"
+  },
+  {
+    "sifkla": "6001020",
+    "url": "https://elakolije.rs/6001020/polica/pastete-u-konzervi",
+    "label": "PAŠTETE U KONZERVI"
+  },
+  {
+    "sifkla": "6001110",
+    "url": "https://elakolije.rs/6001110/polica/riblje-pastete",
+    "label": "RIBLJE PAŠTETE"
+  },
+  {
+    "sifkla": "6001115",
+    "url": "https://elakolije.rs/6001115/polica/sardine",
+    "label": "SARDINE"
+  },
+  {
+    "sifkla": "6001120",
+    "url": "https://elakolije.rs/6001120/polica/tunjevina-u-konzervi",
+    "label": "TUNJEVINA U KONZERVI"
+  },
+  {
+    "sifkla": "6001125",
+    "url": "https://elakolije.rs/6001125/polica/skusa-i-haringa",
+    "label": "SKUŠA I HARINGA"
+  },
+  {
+    "sifkla": "7000110",
+    "url": "https://elakolije.rs/7000110/polica/zvake",
+    "label": "ŽVAKE"
+  },
+  {
+    "sifkla": "7000115",
+    "url": "https://elakolije.rs/7000115/polica/lizalice",
+    "label": "LIZALICE"
+  },
+  {
+    "sifkla": "7000120",
+    "url": "https://elakolije.rs/7000120/polica/bombone",
+    "label": "BOMBONE"
+  },
+  {
+    "sifkla": "7000125",
+    "url": "https://elakolije.rs/7000125/polica/ratluk-i-zele",
+    "label": "RATLUK I ŽELE"
+  },
+  {
+    "sifkla": "7000210",
+    "url": "https://elakolije.rs/7000210/polica/keks-i-biskviti",
+    "label": "KEKS I BISKVITI"
+  },
+  {
+    "sifkla": "7000220",
+    "url": "https://elakolije.rs/7000220/polica/piskote",
+    "label": "PIŠKOTE"
+  },
+  {
+    "sifkla": "7000230",
+    "url": "https://elakolije.rs/7000230/polica/roleri-i-batoni",
+    "label": "ROLERI I BATONI"
+  },
+  {
+    "sifkla": "7000235",
+    "url": "https://elakolije.rs/7000235/polica/rolati-i-pakovani-kolaci",
+    "label": "ROLATI I PAKOVANI KOLAČI"
+  },
+  {
+    "sifkla": "7000310",
+    "url": "https://elakolije.rs/7000310/polica/strudle",
+    "label": "ŠTRUDLE"
+  },
+  {
+    "sifkla": "7000315",
+    "url": "https://elakolije.rs/7000315/polica/kroasani",
+    "label": "KROASANI"
+  },
+  {
+    "sifkla": "7000410",
+    "url": "https://elakolije.rs/7000410/polica/cokolada",
+    "label": "ČOKOLADA"
+  },
+  {
+    "sifkla": "7000420",
+    "url": "https://elakolije.rs/7000420/polica/cokolada-za-kuvanje",
+    "label": "ČOKOLADA ZA KUVANJE"
+  },
+  {
+    "sifkla": "7000425",
+    "url": "https://elakolije.rs/7000425/polica/sitne-cokoladice-i-pakovanja",
+    "label": "SITNE ČOKOLADICE I PAKOVANJA"
+  },
+  {
+    "sifkla": "7000430",
+    "url": "https://elakolije.rs/7000430/polica/krem-proizvodi",
+    "label": "KREM PROIZVODI"
+  },
+  {
+    "sifkla": "7000510",
+    "url": "https://elakolije.rs/7000510/polica/bombonjere",
+    "label": "BOMBONJERE"
+  },
+  {
+    "sifkla": "7000515",
+    "url": "https://elakolije.rs/7000515/polica/praline",
+    "label": "PRALINE"
+  },
+  {
+    "sifkla": "7000610",
+    "url": "https://elakolije.rs/7000610/polica/cips",
+    "label": "ČIPS"
+  },
+  {
+    "sifkla": "7000620",
+    "url": "https://elakolije.rs/7000620/polica/stapici",
+    "label": "ŠTAPIĆI"
+  },
+  {
+    "sifkla": "7000630",
+    "url": "https://elakolije.rs/7000630/polica/krekeri",
+    "label": "KREKERI"
+  },
+  {
+    "sifkla": "7000635",
+    "url": "https://elakolije.rs/7000635/polica/smoki-i-flips",
+    "label": "SMOKI I FLIPS"
+  },
+  {
+    "sifkla": "7000640",
+    "url": "https://elakolije.rs/7000640/polica/kokice-i-kukuruz",
+    "label": "KOKICE I KUKURUZ"
+  },
+  {
+    "sifkla": "7000645",
+    "url": "https://elakolije.rs/7000645/polica/bake-rolls",
+    "label": "BAKE ROLLS"
+  },
+  {
+    "sifkla": "7000650",
+    "url": "https://elakolije.rs/7000650/polica/perece-i-ribice",
+    "label": "PERECE I RIBICE"
+  },
+  {
+    "sifkla": "7000710",
+    "url": "https://elakolije.rs/7000710/polica/kikiriki",
+    "label": "KIKIRIKI"
+  },
+  {
+    "sifkla": "7000720",
+    "url": "https://elakolije.rs/7000720/polica/pistaci",
+    "label": "PISTAĆI"
+  },
+  {
+    "sifkla": "7000725",
+    "url": "https://elakolije.rs/7000725/polica/badem-lesnik--orasi",
+    "label": "BADEM LEŠNIK ORASI"
+  },
+  {
+    "sifkla": "7000730",
+    "url": "https://elakolije.rs/7000730/polica/bele-i-crne-semenke",
+    "label": "BELE I CRNE SEMENKE"
+  },
+  {
+    "sifkla": "7000735",
+    "url": "https://elakolije.rs/7000735/polica/miksevi",
+    "label": "MIKSEVI"
+  },
+  {
+    "sifkla": "7000810",
+    "url": "https://elakolije.rs/7000810/polica/musli",
+    "label": "MUSLI"
+  },
+  {
+    "sifkla": "7000815",
+    "url": "https://elakolije.rs/7000815/polica/corn-flakes-",
+    "label": "CORN FLAKES"
+  },
+  {
+    "sifkla": "7000890",
+    "url": "https://elakolije.rs/7000890/polica/ostale-ceralije",
+    "label": "OSTALE CERALIJE"
+  },
+  {
+    "sifkla": "8000110",
+    "url": "https://elakolije.rs/8000110/polica/kasice",
+    "label": "KAŠICE"
+  },
+  {
+    "sifkla": "8000120",
+    "url": "https://elakolije.rs/8000120/polica/sokici",
+    "label": "SOKIĆI"
+  },
+  {
+    "sifkla": "8000130",
+    "url": "https://elakolije.rs/8000130/polica/deserti",
+    "label": "DESERTI"
+  },
+  {
+    "sifkla": "8000135",
+    "url": "https://elakolije.rs/8000135/polica/cerealije",
+    "label": "CEREALIJE"
+  },
+  {
+    "sifkla": "8000230",
+    "url": "https://elakolije.rs/8000230/polica/pelene",
+    "label": "PELENE"
+  },
+  {
+    "sifkla": "8000320",
+    "url": "https://elakolije.rs/8000320/polica/sapuni",
+    "label": "SAPUNI"
+  },
+  {
+    "sifkla": "8000330",
+    "url": "https://elakolije.rs/8000330/polica/samponi",
+    "label": "ŠAMPONI"
+  },
+  {
+    "sifkla": "8000350",
+    "url": "https://elakolije.rs/8000350/polica/puderi-kreme-i-mast",
+    "label": "PUDERI KREME I MAST"
+  },
+  {
+    "sifkla": "8000355",
+    "url": "https://elakolije.rs/8000355/polica/paste-za-zube",
+    "label": "PASTE ZA ZUBE"
+  },
+  {
+    "sifkla": "8000360",
+    "url": "https://elakolije.rs/8000360/polica/vlazne-maramice",
+    "label": "VLAŽNE MARAMICE"
+  },
+  {
+    "sifkla": "9000110",
+    "url": "https://elakolije.rs/9000110/polica/rakija",
+    "label": "RAKIJA"
+  },
+  {
+    "sifkla": "9000120",
+    "url": "https://elakolije.rs/9000120/polica/dzin-i-rum",
+    "label": "DŽIN I RUM"
+  },
+  {
+    "sifkla": "9000125",
+    "url": "https://elakolije.rs/9000125/polica/vodka",
+    "label": "VODKA"
+  },
+  {
+    "sifkla": "9000135",
+    "url": "https://elakolije.rs/9000135/polica/whisky-i-burbon",
+    "label": "WHISKY I BURBON"
+  },
+  {
+    "sifkla": "9000140",
+    "url": "https://elakolije.rs/9000140/polica/brendi-i-konjak",
+    "label": "BRENDI I KONJAK"
+  },
+  {
+    "sifkla": "9000145",
+    "url": "https://elakolije.rs/9000145/polica/likeri-i-pelinkovac",
+    "label": "LIKERI I PELINKOVAC"
+  },
+  {
+    "sifkla": "9000150",
+    "url": "https://elakolije.rs/9000150/polica/vinjak",
+    "label": "VINJAK"
+  },
+  {
+    "sifkla": "9000190",
+    "url": "https://elakolije.rs/9000190/polica/koktel",
+    "label": "KOKTEL"
+  },
+  {
+    "sifkla": "9000210",
+    "url": "https://elakolije.rs/9000210/polica/limenka",
+    "label": "LIMENKA"
+  },
+  {
+    "sifkla": "9000220",
+    "url": "https://elakolije.rs/9000220/polica/staklo-povratna-i-nepovratna-ambalaza",
+    "label": "STAKLO POVRATNA I NEPOVRATNA AMBALAŽA"
+  },
+  {
+    "sifkla": "9000230",
+    "url": "https://elakolije.rs/9000230/polica/pet-ambalaza",
+    "label": "PET AMBALAŽA"
+  },
+  {
+    "sifkla": "9000250",
+    "url": "https://elakolije.rs/9000250/polica/radleri-",
+    "label": "RADLERI"
+  },
+  {
+    "sifkla": "9000255",
+    "url": "https://elakolije.rs/9000255/polica/strana-i-zanatska-piva",
+    "label": "STRANA I ZANATSKA PIVA"
+  },
+  {
+    "sifkla": "9000310",
+    "url": "https://elakolije.rs/9000310/polica/bela-vina",
+    "label": "BELA VINA"
+  },
+  {
+    "sifkla": "9000320",
+    "url": "https://elakolije.rs/9000320/polica/crvena-vina",
+    "label": "CRVENA VINA"
+  },
+  {
+    "sifkla": "9000330",
+    "url": "https://elakolije.rs/9000330/polica/roze-vino",
+    "label": "ROZE VINO"
+  },
+  {
+    "sifkla": "9000340",
+    "url": "https://elakolije.rs/9000340/polica/aromatizovana-vina",
+    "label": "AROMATIZOVANA VINA"
+  },
+  {
+    "sifkla": "9000345",
+    "url": "https://elakolije.rs/9000345/polica/penusava-vina-i-sampanjac",
+    "label": "PENUŠAVA VINA I ŠAMPANJAC"
+  },
+  {
+    "sifkla": "9000350",
+    "url": "https://elakolije.rs/9000350/polica/cideri",
+    "label": "CIDERI"
+  },
+  {
+    "sifkla": "9000420",
+    "url": "https://elakolije.rs/9000420/polica/negazirana-voda",
+    "label": "NEGAZIRANA VODA"
+  },
+  {
+    "sifkla": "9000430",
+    "url": "https://elakolije.rs/9000430/polica/gazirana-voda",
+    "label": "GAZIRANA VODA"
+  },
+  {
+    "sifkla": "9000510",
+    "url": "https://elakolije.rs/9000510/polica/gazirano-pice",
+    "label": "GAZIRANO PIĆE"
+  },
+  {
+    "sifkla": "9000520",
+    "url": "https://elakolije.rs/9000520/polica/negazirano-pice",
+    "label": "NEGAZIRANO PIĆE"
+  },
+  {
+    "sifkla": "9000530",
+    "url": "https://elakolije.rs/9000530/polica/energetski-napici",
+    "label": "ENERGETSKI NAPICI"
+  },
+  {
+    "sifkla": "9000535",
+    "url": "https://elakolije.rs/9000535/polica/instant-napici",
+    "label": "INSTANT NAPICI"
+  },
+  {
+    "sifkla": "9000540",
+    "url": "https://elakolije.rs/9000540/polica/ledeni-caj",
+    "label": "LEDENI CAJ"
+  },
+  {
+    "sifkla": "9000545",
+    "url": "https://elakolije.rs/9000545/polica/sirupi-i-vocni-napici-",
+    "label": "SIRUPI I VOĆNI NAPICI"
+  },
+  {
+    "sifkla": "9000610",
+    "url": "https://elakolije.rs/9000610/polica/domaca-kafa",
+    "label": "DOMAĆA KAFA"
+  },
+  {
+    "sifkla": "9000620",
+    "url": "https://elakolije.rs/9000620/polica/espresso",
+    "label": "ESPRESSO"
+  },
+  {
+    "sifkla": "9000625",
+    "url": "https://elakolije.rs/9000625/polica/instant-i-filter-kafa-",
+    "label": "INSTANT I FILTER KAFA"
+  },
+  {
+    "sifkla": "9000630",
+    "url": "https://elakolije.rs/9000630/polica/cappucino",
+    "label": "CAPPUCINO"
+  },
+  {
+    "sifkla": "9000640",
+    "url": "https://elakolije.rs/9000640/polica/gotovi-napici",
+    "label": "GOTOVI NAPICI"
+  },
+  {
+    "sifkla": "9000650",
+    "url": "https://elakolije.rs/9000650/polica/tradicionalni-cajevi",
+    "label": "TRADICIONALNI ČAJEVI"
+  },
+  {
+    "sifkla": "9000710",
+    "url": "https://elakolije.rs/9000710/polica/topla-cokolada-i-milksejk",
+    "label": "TOPLA ČOKOLADA I MILKŠEJK"
+  },
+  {
+    "sifkla": "9000715",
+    "url": "https://elakolije.rs/9000715/polica/kakao-napici",
+    "label": "KAKAO NAPICI"
+  },
+  {
+    "sifkla": "a000110",
+    "url": "https://elakolije.rs/a000110/polica/paste-za-zube",
+    "label": "PASTE ZA ZUBE"
+  },
+  {
+    "sifkla": "a000115",
+    "url": "https://elakolije.rs/a000115/polica/cetkice-i-konac-za-zube",
+    "label": "ČETKICE I KONAC ZA ZUBE"
+  },
+  {
+    "sifkla": "a000120",
+    "url": "https://elakolije.rs/a000120/polica/sredstva-za-ispiranje-i-osvezavanje-usta",
+    "label": "SREDSTVA ZA ISPIRANJE I OSVEŽAVANJE USTA"
+  },
+  {
+    "sifkla": "a000210",
+    "url": "https://elakolije.rs/a000210/polica/krema-za-lice",
+    "label": "KREMA ZA LICE"
+  },
+  {
+    "sifkla": "a000230",
+    "url": "https://elakolije.rs/a000230/polica/mleko-losioni-i-tonici",
+    "label": "MLEKO LOSIONI I TONICI"
+  },
+  {
+    "sifkla": "a000245",
+    "url": "https://elakolije.rs/a000245/polica/balzam-i-labelo-za-usne",
+    "label": "BALZAM I LABELO ZA USNE"
+  },
+  {
+    "sifkla": "a000310",
+    "url": "https://elakolije.rs/a000310/polica/kupke-i-gelovi",
+    "label": "KUPKE I GELOVI"
+  },
+  {
+    "sifkla": "a000320",
+    "url": "https://elakolije.rs/a000320/polica/sapuni-za-telo-i-ruke",
+    "label": "SAPUNI ZA TELO I RUKE"
+  },
+  {
+    "sifkla": "a000335",
+    "url": "https://elakolije.rs/a000335/polica/mleka-ulje-i-losioni",
+    "label": "MLEKA ULJE I LOSIONI"
+  },
+  {
+    "sifkla": "a000350",
+    "url": "https://elakolije.rs/a000350/polica/kreme-za-ruke-i-telo",
+    "label": "KREME ZA RUKE I TELO"
+  },
+  {
+    "sifkla": "a000360",
+    "url": "https://elakolije.rs/a000360/polica/medicinski-balzami-i-kreme",
+    "label": "MEDICINSKI BALZAMI I KREME"
+  },
+  {
+    "sifkla": "a000410",
+    "url": "https://elakolije.rs/a000410/polica/samponi-za-kosu",
+    "label": "ŠAMPONI ZA KOSU"
+  },
+  {
+    "sifkla": "a000420",
+    "url": "https://elakolije.rs/a000420/polica/maske-regeneratori-i-balzami",
+    "label": "MASKE REGENERATORI I BALZAMI"
+  },
+  {
+    "sifkla": "a000430",
+    "url": "https://elakolije.rs/a000430/polica/sredstva-za-oblikovanje-kose",
+    "label": "SREDSTVA ZA OBLIKOVANJE KOSE"
+  },
+  {
+    "sifkla": "a000435",
+    "url": "https://elakolije.rs/a000435/polica/sredstva-za-bojenje-kose",
+    "label": "SREDSTVA ZA BOJENJE KOSE"
+  },
+  {
+    "sifkla": "a000610",
+    "url": "https://elakolije.rs/a000610/polica/dezodoransi-",
+    "label": "DEZODORANSI"
+  },
+  {
+    "sifkla": "a000710",
+    "url": "https://elakolije.rs/a000710/polica/pene-i-gelovi-za-brijanje",
+    "label": "PENE I GELOVI ZA BRIJANJE"
+  },
+  {
+    "sifkla": "a000720",
+    "url": "https://elakolije.rs/a000720/polica/losioni-",
+    "label": "LOSIONI"
+  },
+  {
+    "sifkla": "a000730",
+    "url": "https://elakolije.rs/a000730/polica/pribor-za-brijanje-i-brijaci",
+    "label": "PRIBOR ZA BRIJANJE I BRIJAČI"
+  },
+  {
+    "sifkla": "a000735",
+    "url": "https://elakolije.rs/a000735/polica/pribor-za-depilaciju-",
+    "label": "PRIBOR ZA DEPILACIJU"
+  },
+  {
+    "sifkla": "a000810",
+    "url": "https://elakolije.rs/a000810/polica/toaletni-papir",
+    "label": "TOALETNI PAPIR"
+  },
+  {
+    "sifkla": "a000820",
+    "url": "https://elakolije.rs/a000820/polica/ubrusi",
+    "label": "UBRUSI"
+  },
+  {
+    "sifkla": "a000830",
+    "url": "https://elakolije.rs/a000830/polica/salvete",
+    "label": "SALVETE"
+  },
+  {
+    "sifkla": "a000835",
+    "url": "https://elakolije.rs/a000835/polica/papirne-maramice",
+    "label": "PAPIRNE MARAMICE"
+  },
+  {
+    "sifkla": "a000845",
+    "url": "https://elakolije.rs/a000845/polica/vlazne-maramice",
+    "label": "VLAŽNE MARAMICE"
+  },
+  {
+    "sifkla": "a000850",
+    "url": "https://elakolije.rs/a000850/polica/vlazni-toaletni-papir",
+    "label": "VLAŽNI TOALETNI PAPIR"
+  },
+  {
+    "sifkla": "a000910",
+    "url": "https://elakolije.rs/a000910/polica/vata-i-tuferi",
+    "label": "VATA I TUFERI"
+  },
+  {
+    "sifkla": "a000915",
+    "url": "https://elakolije.rs/a000915/polica/stapici-za-usi",
+    "label": "ŠTAPICI ZA UŠI"
+  },
+  {
+    "sifkla": "a000925",
+    "url": "https://elakolije.rs/a000925/polica/higijenski-ulosci",
+    "label": "HIGIJENSKI ULOŠCI"
+  },
+  {
+    "sifkla": "a000935",
+    "url": "https://elakolije.rs/a000935/polica/dnevni-ulosci",
+    "label": "DNEVNI ULOŠCI"
+  },
+  {
+    "sifkla": "a000945",
+    "url": "https://elakolije.rs/a000945/polica/tamponi",
+    "label": "TAMPONI"
+  },
+  {
+    "sifkla": "a001010",
+    "url": "https://elakolije.rs/a001010/polica/sredstvo-za-zastitu-od-sunca---telo-",
+    "label": "SREDSTVO ZA ZAŠTITU OD SUNCA - TELO"
+  },
+  {
+    "sifkla": "a001025",
+    "url": "https://elakolije.rs/a001025/polica/sredstva-za-potamnjivanje-",
+    "label": "SREDSTVA ZA POTAMNJIVANJE"
+  },
+  {
+    "sifkla": "b000110",
+    "url": "https://elakolije.rs/b000110/polica/prasak-za-ves",
+    "label": "PRAŠAK ZA VEŠ"
+  },
+  {
+    "sifkla": "b000120",
+    "url": "https://elakolije.rs/b000120/polica/tecni-deterdzent-za-ves-",
+    "label": "TEČNI DETERDŽENT ZA VEŠ"
+  },
+  {
+    "sifkla": "b000130",
+    "url": "https://elakolije.rs/b000130/polica/tablete-i-kapsule",
+    "label": "TABLETE I KAPSULE"
+  },
+  {
+    "sifkla": "b000150",
+    "url": "https://elakolije.rs/b000150/polica/omeksivaci",
+    "label": "OMEKŠIVAČI"
+  },
+  {
+    "sifkla": "b000160",
+    "url": "https://elakolije.rs/b000160/polica/destilovana-voda-i-stirak",
+    "label": "DESTILOVANA VODA I ŠTIRAK"
+  },
+  {
+    "sifkla": "b000165",
+    "url": "https://elakolije.rs/b000165/polica/izbeljivaci-i-skidaci-fleka",
+    "label": "IZBELJIVAČI I SKIDAČI FLEKA"
+  },
+  {
+    "sifkla": "b000170",
+    "url": "https://elakolije.rs/b000170/polica/oprema-za-ves-ostalo",
+    "label": "OPREMA ZA VEŠ OSTALO"
+  },
+  {
+    "sifkla": "b000210",
+    "url": "https://elakolije.rs/b000210/polica/deterdzenti-za-sudove",
+    "label": "DETERDŽENTI ZA SUDOVE"
+  },
+  {
+    "sifkla": "b000220",
+    "url": "https://elakolije.rs/b000220/polica/deterdjzenti-za-masinsko-pranje-sudja",
+    "label": "DETERĐŽENTI ZA MAŠINSKO PRANJE SUĐA"
+  },
+  {
+    "sifkla": "b000230",
+    "url": "https://elakolije.rs/b000230/polica/sredstva-za-ciscenje-kuhinje",
+    "label": "SREDSTVA ZA ČIŠĆENJE KUHINJE"
+  },
+  {
+    "sifkla": "b000310",
+    "url": "https://elakolije.rs/b000310/polica/sredstva-za-ciscenje-podova-",
+    "label": "SREDSTVA ZA ČIŠĆENJE PODOVA"
+  },
+  {
+    "sifkla": "b000315",
+    "url": "https://elakolije.rs/b000315/polica/sredstva-za-ciscenje-tepiha",
+    "label": "SREDSTVA ZA ČIŠĆENJE TEPIHA"
+  },
+  {
+    "sifkla": "b000320",
+    "url": "https://elakolije.rs/b000320/polica/sredstva-za-ciscenje-stakla",
+    "label": "SREDSTVA ZA ČIŠĆENJE STAKLA"
+  },
+  {
+    "sifkla": "b000325",
+    "url": "https://elakolije.rs/b000325/polica/sredstva-za-ciscenje-namestaja-",
+    "label": "SREDSTVA ZA ČIŠĆENJE NAMEŠTAJA"
+  },
+  {
+    "sifkla": "b000410",
+    "url": "https://elakolije.rs/b000410/polica/sanitarije",
+    "label": "SANITARIJE"
+  },
+  {
+    "sifkla": "b000415",
+    "url": "https://elakolije.rs/b000415/polica/sredstva-za-ciscenje-slivnika",
+    "label": "SREDSTVA ZA ČIŠCENJE SLIVNIKA"
+  },
+  {
+    "sifkla": "b000420",
+    "url": "https://elakolije.rs/b000420/polica/wc-osvezivaci",
+    "label": "WC OSVEŽIVAČI"
+  },
+  {
+    "sifkla": "b000510",
+    "url": "https://elakolije.rs/b000510/polica/za-otklanjanje-budji",
+    "label": "ZA OTKLANJANJE BUĐI"
+  },
+  {
+    "sifkla": "b000520",
+    "url": "https://elakolije.rs/b000520/polica/osvezivaci-prostora-",
+    "label": "OSVEŽIVAČI PROSTORA"
+  },
+  {
+    "sifkla": "b000525",
+    "url": "https://elakolije.rs/b000525/polica/za-odrzavanje-domacinstva",
+    "label": "ZA ODRŽAVANJE DOMAĆINSTVA"
+  },
+  {
+    "sifkla": "b000610",
+    "url": "https://elakolije.rs/b000610/polica/sredstva-za-odrzavanje-obuce",
+    "label": "SREDSTVA ZA ODRŽAVANJE OBUĆE"
+  },
+  {
+    "sifkla": "b000710",
+    "url": "https://elakolije.rs/b000710/polica/sredstva-protiv-insekata",
+    "label": "SREDSTVA PROTIV INSEKATA"
+  },
+  {
+    "sifkla": "b000715",
+    "url": "https://elakolije.rs/b000715/polica/zamke-protiv-insekata",
+    "label": "ZAMKE PROTIV INSEKATA"
+  },
+  {
+    "sifkla": "b000720",
+    "url": "https://elakolije.rs/b000720/polica/sredstva-i-narukvice-za-zastitu--od-insekata-",
+    "label": "SREDSTVA I NARUKVICE ZA ZAŠTITU OD INSEKATA"
+  },
+  {
+    "sifkla": "c000110",
+    "url": "https://elakolije.rs/c000110/polica/serpe-lonci-i-poklopci",
+    "label": "ŠERPE LONCI I POKLOPCI"
+  },
+  {
+    "sifkla": "c000115",
+    "url": "https://elakolije.rs/c000115/polica/dzezve",
+    "label": "DŽEZVE"
+  },
+  {
+    "sifkla": "c000120",
+    "url": "https://elakolije.rs/c000120/polica/tiganji-i-setovi-tiganja",
+    "label": "TIGANJI I SETOVI TIGANJA"
+  },
+  {
+    "sifkla": "c000125",
+    "url": "https://elakolije.rs/c000125/polica/tepsije-pekaci-i-kalupi",
+    "label": "TEPSIJE PEKAČI I KALUPI"
+  },
+  {
+    "sifkla": "c000155",
+    "url": "https://elakolije.rs/c000155/polica/bokali-flase-i-baloni-",
+    "label": "BOKALI FLAŠE I BALONI"
+  },
+  {
+    "sifkla": "c000165",
+    "url": "https://elakolije.rs/c000165/polica/kasike-viljuske-i-nozevi",
+    "label": "KAŠIKE VILJUŠKE I NOŽEVI"
+  },
+  {
+    "sifkla": "c000175",
+    "url": "https://elakolije.rs/c000175/polica/cackalice",
+    "label": "ČACKALICE"
+  },
+  {
+    "sifkla": "c000185",
+    "url": "https://elakolije.rs/c000185/polica/ostalo-posudje",
+    "label": "OSTALO POSUĐE"
+  },
+  {
+    "sifkla": "c000210",
+    "url": "https://elakolije.rs/c000210/polica/plasticne-posude",
+    "label": "PLASTIČNE POSUDE"
+  },
+  {
+    "sifkla": "c000215",
+    "url": "https://elakolije.rs/c000215/polica/plasticni-i-papirni-tanjiri",
+    "label": "PLASTIČNI I PAPIRNI TANJIRI"
+  },
+  {
+    "sifkla": "c000310",
+    "url": "https://elakolije.rs/c000310/polica/svece-i-svecnjaci-",
+    "label": "SVEĆE I SVEĆNJACI"
+  },
+  {
+    "sifkla": "c000410",
+    "url": "https://elakolije.rs/c000410/polica/folije-kese--papir-za-pecenje",
+    "label": "FOLIJE KESE PAPIR ZA PEČENJE"
+  },
+  {
+    "sifkla": "c000415",
+    "url": "https://elakolije.rs/c000415/polica/kese-za-smece",
+    "label": "KESE ZA SMEĆE"
+  },
+  {
+    "sifkla": "c000510",
+    "url": "https://elakolije.rs/c000510/polica/zastitna-oprema-i-rukavice",
+    "label": "ZAŠTITNA OPREMA I RUKAVICE"
+  },
+  {
+    "sifkla": "c000520",
+    "url": "https://elakolije.rs/c000520/polica/sundjeri-i-truleks-krpe",
+    "label": "SUNĐERI I TRULEKS KRPE"
+  },
+  {
+    "sifkla": "c000525",
+    "url": "https://elakolije.rs/c000525/polica/zice-za-sudje",
+    "label": "ŽICE ZA SUĐE"
+  },
+  {
+    "sifkla": "c000530",
+    "url": "https://elakolije.rs/c000530/polica/krpe-za-domacinstvo",
+    "label": "KRPE ZA DOMAĆINSTVO"
+  },
+  {
+    "sifkla": "c000550",
+    "url": "https://elakolije.rs/c000550/polica/sijalice",
+    "label": "SIJALICE"
+  },
+  {
+    "sifkla": "c000555",
+    "url": "https://elakolije.rs/c000555/polica/baterije-i-punjaci-za-baterije",
+    "label": "BATERIJE I PUNJACI ZA BATERIJE"
+  },
+  {
+    "sifkla": "c000915",
+    "url": "https://elakolije.rs/c000915/polica/pomocni-pribor-za-domacinstvo",
+    "label": "POMOĆNI PRIBOR ZA DOMAĆINSTVO"
+  },
+  {
+    "sifkla": "c001010",
+    "url": "https://elakolije.rs/c001010/polica/auto-kozmetika-",
+    "label": "AUTO KOZMETIKA"
+  },
+  {
+    "sifkla": "c001110",
+    "url": "https://elakolije.rs/c001110/polica/hrana",
+    "label": "HRANA"
+  },
+  {
+    "sifkla": "c001320",
+    "url": "https://elakolije.rs/c001320/polica/ukrasne-kese",
+    "label": "UKRASNE KESE"
+  },
+  {
+    "sifkla": "c001335",
+    "url": "https://elakolije.rs/c001335/polica/case-i-dekorativni-program-za-zabave",
+    "label": "ČAŠE I DEKORATIVNI PROGRAM ZA ZABAVE"
+  },
+  {
+    "sifkla": "c001425",
+    "url": "https://elakolije.rs/c001425/polica/prezervativi-i-lubrikanti",
+    "label": "PREZERVATIVI I LUBRIKANTI"
+  },
+  {
+    "sifkla": "c001525",
+    "url": "https://elakolije.rs/c001525/polica/kampovanje-i-piknik",
+    "label": "KAMPOVANJE I PIKNIK"
+  }
+]

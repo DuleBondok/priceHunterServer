@@ -1,0 +1,632 @@
+[
+  {
+    "id": 1540,
+    "name": "Napitak limun 500ml",
+    "image": "https://static.maxi.rs/medias/sys_master/products/ha7/h2e/9218139783198.jpg?buildNumber=4242db41aa1420ce17d07a72a061d4fe495bc6c817bf9adca24e0214b0261216&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 1637,
+    "name": "Instant kafa Classic 100g",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2023%2F11%2Finstant-kafa-nescafe-classic-100g-65550bfec2174.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 1831,
+    "name": "Espresso kafa Vendesso 1kg",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2023%2F11%2Fespresso-kafa-doncafe-vendesso-1kg-65550932e58b8.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2402,
+    "name": "Voćni sok Sunshine pomorandža 200ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2025%2F03%2Fvocni-sok-happy-day-sunshine-pomorandza-200ml-67c6b50cb55f0.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2427,
+    "name": "Voćni sok Yippy pomorandža 330ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F05%2Fvocni-sok-rauch-yippy-pomorandza-330ml-6634e44884e97.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2431,
+    "name": "Voćni sok Bravo multivitamin 500ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2023%2F11%2Fvocni-sok-rauch-bravo-multivitamin-500ml-65550ebe23718.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2432,
+    "name": "Voćni sok Happy day family jagoda 200ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F05%2Fvocni-sok-rauch-happy-day-family-jagoda-200ml-664bba96b00be.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2434,
+    "name": "Voćni sok HAPPY DAY Family multivitamin 200ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F03%2Fvocni-sok-rauch-happy-day-family-multivitamin-0-2l-660331cc45fd8.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2435,
+    "name": "Voćni sok Yippy multivitamin 330ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F05%2Fvocni-sok-rauch-yippy-multivitamin-330ml-664268d63a906.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2443,
+    "name": "Voćni sok Yippy cola orange 330ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2025%2F04%2Fvocni-sok-rauch-yippy-cola-orange-330ml-67f981870402e.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2444,
+    "name": "Voćni sok Happy day 100% orange 200ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F04%2Fvocni-sok-rauch-happy-day-100-orange-200ml-662516f1cee2d.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2446,
+    "name": "Voćni sok Bravo grožđe 250ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F04%2Fvocni-sok-rauch-bravo-grozde-250ml-661bea4d67f97.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2449,
+    "name": "Voćni sok Bravo malina limun 500ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F01%2Fvocni-sok-rauch-bravo-malina-limun-500ml-65a4fd0cd4bd6.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2464,
+    "name": "Bravo select sour cherry 250ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F08%2Frauch-bravo-select-sour-cherry-250ml-66cb37c308450.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2465,
+    "name": "Voćni sok Yippy jagoda 330ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F05%2Fvocni-sok-rauch-yippy-jagoda-330ml-664bb288ae392.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2470,
+    "name": "Voćni sok Bravo breskva 500ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2025%2F04%2Fvocni-sok-67ed91d91f94c.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2480,
+    "name": "Bravo breskva 250ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F08%2Frauch-bravo-breskva-250ml-66d0e5c6b332c.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2483,
+    "name": "Voćni sok Bravo pomorandža 250ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2025%2F03%2Fvocni-sok-bravo-rauch-pomorandza-250ml-67dd169990149.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2484,
+    "name": "Voćni sok Bravo multivitamin limenka 250ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2025%2F12%2Fvocni-sok-rauch-bravo-multivitamin-limenka-250ml-69540059c4550.webp&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2497,
+    "name": "Voćni sok Juice bar pomorandža 330ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F04%2Fvocni-sok-rauch-juice-bar-orange-330ml-661c36c33a9cd.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2510,
+    "name": "Voćni sok Bravo borovnica 250ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2025%2F01%2Fvocni-sok-rauch-bravo-borovnica-250ml-67784c83c1447.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2550,
+    "name": "Voćni sok jabuka 100% 1l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2023%2F11%2Fvocni-sok-rauch-happy-day-jabuka-100-1l-65550ed0de508.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2551,
+    "name": "Voćni sok Sunshine pomorandža 1l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2025%2F02%2Fvocni-sok-happy-day-sunshine-pomorandza-1l-67bd7ae3eb923.webp&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2552,
+    "name": "Voćni sok crna ribizla 1l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2023%2F11%2Fvocni-sok-happy-day-crna-ribizla-1l-6555a69586846.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2553,
+    "name": "Voćni sok breskva 1l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2023%2F11%2Fvocni-sok-happy-day-breskva-1l-6555a692579d4.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2554,
+    "name": "Voćni sok Family jagoda 1l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2023%2F11%2Fvocni-sok-happy-day-family-jagoda-1l-65559ce8489c6.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2555,
+    "name": "Voćni sok Family višnja 1l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2023%2F11%2Fvocni-sok-happy-day-family-visnja-1l-65559cf9d3c4a.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2561,
+    "name": "Voćni sok ananas 1l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2023%2F11%2Fvocni-sok-happy-day-ananas-1l-6555a693df889.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2563,
+    "name": "Voćni sok pomorandža 1l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2023%2F11%2Fvocni-sok-rauch-happy-day-pomorandza-1l-65550eda242b1.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2570,
+    "name": "Voćni sok borovnica 1l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2023%2F11%2Fvocni-sok-happy-day-borovnica-1l-6555a698d4679.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2577,
+    "name": "Voćni sok kruška 1l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2025%2F04%2Fvocni-sok-happy-day-kruska-1l-67f98156ae89d.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2579,
+    "name": "Voćni sok Family pomorandža šargarepa limun 1l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2023%2F11%2Fvocni-sok-happy-day-family-pomorandza-sargarepa-limun-1l-65559cf2293f7.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2593,
+    "name": "Voćni sok HAPPY DAY Family multivitamin 1l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2023%2F11%2Fvocni-sok-happy-day-family-multivitamin-1l-65559cee48381.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2600,
+    "name": "Voćni sok Juice bar pomorandža 800ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F04%2Fvocni-sok-rauch-juice-bar-pomorandza-0-8l-661addf111e2a.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2601,
+    "name": "Voćni sok Juice bar exotic vitalizer 800ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F06%2Fvocni-sok-rauch-juice-bar-exotic-vitalizer-800ml-66742baec57ae.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2616,
+    "name": "Voćni sok Juice bar jabuka grožđe malina 800ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F05%2Fvocni-sok-rauch-juice-bar-jabuka-grozde-malina-0-8l-6649df1332112.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2617,
+    "name": "Voćni sok HAPPY DAY multivitamin 100% 1l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2023%2F11%2Fvocni-sok-rauch-happy-day-multivitamin-100-1l-65550ed82942f.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2618,
+    "name": "Voćni sok HAPPY DAY Family red multivitamin 1l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2025%2F05%2Fvocni-sok-happy-day-family-red-multivitamin-1l-683832e5a7856.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2641,
+    "name": "Voćni sok Bravo sunny jagoda 1.5l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2023%2F11%2Fvocni-sok-rauch-bravo-sunny-jagoda-1-5l-65554d0d674ad.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2658,
+    "name": "Voćni sok Bravo sunny orange 1.5l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F02%2Fvocni-sok-rauch-bravo-sunny-orange-1-5l-65d8bfc108ac6.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2662,
+    "name": "Voćni sok Bravo višnja 1.5l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F01%2Fvocni-sok-rauch-bravo-visnja-1-5l-65a4fdfa41a45.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2668,
+    "name": "Voćni sok Bravo multivitamin 1.5l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F02%2Fvocni-sok-rauch-bravo-multivitamin-1-5l-65d8bf3cacfd1.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2669,
+    "name": "Voćni sok Bravo jabuka 1.5l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F01%2Fvocni-sok-rauch-bravo-jabuka-1-5l-65a447ddc6f9b.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2670,
+    "name": "Voćni sok Family jabuka 1.5l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2023%2F11%2Fvocni-sok-happy-day-family-jabuka-1-5l-6555a68e0523d.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2676,
+    "name": "Voćni sok Bravo malina limun 1.5l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F01%2Fvocni-sok-rauch-bravo-malina-limun-1-5l-65a44663e18ba.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2684,
+    "name": "Voćni sok Sunshine pomorandža 1.5l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2025%2F04%2Fvocni-sok-happy-day-sunshine-pomorandza-1-5l-67ee381ef3610.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2686,
+    "name": "Voćni sok BRAVO breskva 1.5l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2025%2F04%2Fvocni-sok-bravo-rauch-breskva-1-5l-67ed9235c5b2e.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2688,
+    "name": "Voćni sok Family pomorandža šargarepa limun 1.5l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2023%2F11%2Fvocni-sok-happy-day-family-pomorandza-sargarepa-limun-1-5l-6555a690eb378.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2699,
+    "name": "Voćni sok HAPPY DAY Family multivitamin 1.5l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2023%2F11%2Fvocni-sok-happy-day-family-multivitamin-1-5l-65559cec67c93.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2703,
+    "name": "Voćni sok jabuka 100% 1.5l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F01%2Fvocni-sok-rauch-happy-day-jabuka-100-1-5l-65a448dac6546.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2718,
+    "name": "Voćni sok BRAVO zelena jabuka 1.5l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2025%2F05%2Fvocni-sok-bravo-rauch-zelena-jabuka-1-5l-68188bf311324.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2728,
+    "name": "Voćni sok Bravo ananas 1.5l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2023%2F11%2Fvocni-sok-rauch-bravo-ananas-1-5l-6555834ac4a7b.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2808,
+    "name": "Ledeni čaj breskva 1.5l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2025%2F05%2Fledeni-caj-my-tea-breskva-1-5l-683833cc3195b.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2820,
+    "name": "Ledeni čaj Yippy breskva 330ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F07%2Fledeni-caj-rauch-yippy-breskva-330ml-668549f71a31c.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2824,
+    "name": "Ledeni čaj borovnica malina 500ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F06%2Fledeni-caj-rauch-fruit-berries-500ml-66781e396daa0.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2826,
+    "name": "Ledeni čaj black tea lemon ginger 500ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F06%2Fledeni-caj-rauch-black-tea-500ml-6678198ec6faa.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 2837,
+    "name": "Ledeni čaj Yippy šumsko voće 330ml",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F07%2Fledeni-caj-rauch-yippy-sumsko-voce-330ml-66854aad820ea.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 3475,
+    "name": "Rakija sljiva 0.7l",
+    "image": "https://static.maxi.rs/medias/sys_master/h95/he7/9127451361310.png?buildNumber=4d7b008ec3cc494b3041a6248f7f4b0eae1255f24ff66d65369a9270c279b246&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 3522,
+    "name": "Belo vino Italijanski rizling 1l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2025%2F07%2Fbelo-vino-status-italijanski-rizling-1l-6870b605cb3e3.webp&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 3905,
+    "name": "Roze vino 2l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2025%2F07%2Froze-vino-status-2l-6870b5074904f.webp&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 3939,
+    "name": "Belo vino Pichet De France 0.75l",
+    "image": "https://static.maxi.rs/medias/sys_master/h3e/h1d/9127406895134.png?buildNumber=4d7b008ec3cc494b3041a6248f7f4b0eae1255f24ff66d65369a9270c279b246&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 3950,
+    "name": "Voćno vino Sangria 1l",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2025%2F07%2Fvocno-vino-status-sangria-1l-6870bc68b7173.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 4790,
+    "name": "Pirinac okruglo zrno 500g",
+    "image": "https://static.maxi.rs/medias/sys_master/hcd/h9f/9127770226718.png?buildNumber=4d7b008ec3cc494b3041a6248f7f4b0eae1255f24ff66d65369a9270c279b246&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 4795,
+    "name": "Zeleni čaj sencha Kina 30g",
+    "image": "https://static.maxi.rs/medias/sys_master/hee/h84/9128249032734.jpg?buildNumber=4d7b008ec3cc494b3041a6248f7f4b0eae1255f24ff66d65369a9270c279b246&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 4809,
+    "name": "Tuzlanska so 1kg ",
+    "image": "https://static.maxi.rs/medias/sys_master/h79/h09/9127780548638.png?buildNumber=2c741654d71ac703fbef9ceb4c0821937c893ed68c4c8c921d47f03465876afb&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 4812,
+    "name": "Vinsko sirce 6% 1l",
+    "image": "https://static.maxi.rs/medias/sys_master/h99/h5b/9136751018014.jpg?buildNumber=2c741654d71ac703fbef9ceb4c0821937c893ed68c4c8c921d47f03465876afb&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 4820,
+    "name": "Ulje od pirinca 1l",
+    "image": "https://static.maxi.rs/medias/sys_master/hb1/he0/9127303741470.png?buildNumber=2c741654d71ac703fbef9ceb4c0821937c893ed68c4c8c921d47f03465876afb&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 4832,
+    "name": "Zacin za krompir natur 30g",
+    "image": "https://static.maxi.rs/medias/sys_master/hda/h61/9127181025310.png?buildNumber=2c741654d71ac703fbef9ceb4c0821937c893ed68c4c8c921d47f03465876afb&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 4856,
+    "name": "Zacin za Carbonaru 40g",
+    "image": "https://static.maxi.rs/medias/sy",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 5398,
+    "name": "Testenina makarone sec.vit.A i D3 400g",
+    "image": "https://static.maxi.rs/medias/sys_master/h27/h55/9127630143518.png?buildNumber=35b03aa34d42fdd2fcf90839f093ef366a95711d21292842641ad1898f139e73&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 5408,
+    "name": "Nudle Mi goreng 5X80g",
+    "image": "https://api.cenoteka.rs/uploads/cache/product_medium/uploads/2026/05/nudle-indomie-mi-goreng-5x80g-6a0330ae7ffed.jpeg",
+    "error": "A8410000:error:0A0003FC:SSL routines:ssl3_read_bytes:sslv3 alert bad record mac:c:\\ws\\deps\\openssl\\openssl\\ssl\\record\\rec_layer_s3.c:1605:SSL alert number 20\n"
+  },
+  {
+    "id": 5589,
+    "name": "Sos Ricotta 400g",
+    "image": "https://static.maxi.rs/medias/sys_master/he6/hdc/9127948615710.jpg?buildNumber=35b03aa34d42fdd2fcf90839f093ef366a95711d21292842641ad1898f139e73&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 5803,
+    "name": "Hleb Vitas plus 300g",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F05%2Fhleb-as-vitas-plus-300g-6643d4c141b58.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 5806,
+    "name": "Hleb tost puter&mleko 500g",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F05%2Fhleb-tost-as-braca-stankovic-puter-mleko-500g-6640f199ea01d.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 5826,
+    "name": "Beli tost hleb 500g",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2025%2F12%2Fklas-beli-tost-hleb-500g-6945af0405101.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 5827,
+    "name": "Tost hleb sa semenkama 500g",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2026%2F03%2Fklas-tost-hleb-sa-semenkama-500g-69b1d4dc439f0.webp&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 5834,
+    "name": "Hleb Vitas hrono 300g",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F06%2Fhleb-as-vitas-hrono-300g-666b2323a4f00.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 5863,
+    "name": "Hleb dijet rezani 500g",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F06%2Fhleb-klas-dijet-rezani-500g-6681561305600.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 5864,
+    "name": "Hleb Dunavski rezani 500g",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F06%2Fhleb-as-dunavski-rezani-500g-666c089ceb8c0.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 5868,
+    "name": "Prezle Vitas 200g",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F05%2Fprezle-as-braca-stankovic-200g-6638cbc9a257a.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 6014,
+    "name": "Papir od pirinca 50g",
+    "image": "https://static.maxi.rs/medias/sys_master/products/h6b/hec/9201263607838.jpg?buildNumber=35b03aa34d42fdd2fcf90839f093ef366a95711d21292842641ad1898f139e73&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 6017,
+    "name": "Sos za dinstanje piletina i puter 200ml",
+    "image": "https://static.maxi.rs/medias/sys_master/products/ha0/h91/9201246240798.jpg?buildNumber=35b03aa34d42fdd2fcf90839f093ef366a95711d21292842641ad1898f139e73&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 6042,
+    "name": "Vanilin šećer 10g ",
+    "image": "https://static.maxi.rs/medias/sys_master/h41/h7f/9128055078942.png?buildNumber=35b03aa34d42fdd2fcf90839f093ef366a95711d21292842641ad1898f139e73&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 6052,
+    "name": "Soda bikarbona 500g",
+    "image": "https://static.maxi.rs/medias/sys_master/hfd/hd5/9127869055006.png?buildNumber=35b03aa34d42fdd2fcf90839f093ef366a95711d21292842641ad1898f139e73&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 6562,
+    "name": "Integralni dvopek 300g",
+    "image": "https://static.maxi.rs/medias/sys_master/h76/h9f/9127766327326.png?buildNumber=db7e1af0a08b870381b882eed0e8a721808cd1978d3b653c44d7e3fbb561b918&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 6570,
+    "name": "Sveže njoke 500g",
+    "image": "https://static.maxi.rs/medias/sys_master/hde/hed/9136744529950.jpg?buildNumber=db7e1af0a08b870381b882eed0e8a721808cd1978d3b653c44d7e3fbb561b918&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 6583,
+    "name": "Torta lesnik pusla 800g",
+    "image": "https://static.maxi.rs/medias/sys_master/h04/hc8/9127170932766.png?buildNumber=db7e1af0a08b870381b882eed0e8a721808cd1978d3b653c44d7e3fbb561b918&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 6609,
+    "name": "Tabasco sos ljuti 60ml",
+    "image": "https://static.maxi.rs/medias/sys_master/h96/ha8/9127786119198.jpg?buildNumber=db7e1af0a08b870381b882eed0e8a721808cd1978d3b653c44d7e3fbb561b918&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 6710,
+    "name": "Krompir za pomfrit 1.5kg",
+    "image": "https://static.maxi.rs/medias/sys_master/hbd/hd0/9127175553054.png?buildNumber=db7e1af0a08b870381b882eed0e8a721808cd1978d3b653c44d7e3fbb561b918&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 6724,
+    "name": "Socivo zeleno 500g",
+    "image": "https://static.maxi.rs/medias/sys_master/h12/h4f/9128283111454.jpg?buildNumber=db7e1af0a08b870381b882eed0e8a721808cd1978d3b653c44d7e3fbb561b918&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 6748,
+    "name": "Slatko sumska kupina 375g",
+    "image": "https://static.maxi.rs/medias/sys_master/hf6/hf7/9127109197854.png?buildNumber=db7e1af0a08b870381b882eed0e8a721808cd1978d3b653c44d7e3fbb561b918&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 6774,
+    "name": "Pecurke miks za gulas 200g",
+    "image": "https://static.maxi.rs/medias/sys_master/h35/h35/9127548911646.png?buildNumber=db7e1af0a08b870381b882eed0e8a721808cd1978d3b653c44d7e3fbb561b918&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 6775,
+    "name": "Krompir baby 1kg",
+    "image": "https://static.maxi.rs/medias/sys_master/h26/h16/9127231914014.png?buildNumber=db7e1af0a08b870381b882eed0e8a721808cd1978d3b653c44d7e3fbb561b918&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 6779,
+    "name": "Jabuka domaca 600g",
+    "image": "https://static.maxi.rs/medias/sys_master/hdc/hbe/9128155185182.jpg?buildNumber=db7e1af0a08b870381b882eed0e8a721808cd1978d3b653c44d7e3fbb561b918&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 6788,
+    "name": "Jabuka Modi domaca 1kg",
+    "image": "https://static.maxi.rs/medias/sys_master/ha8/hb4/9127840317470.jpg?buildNumber=db7e1af0a08b870381b882eed0e8a721808cd1978d3b653c44d7e3fbb561b918&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 6796,
+    "name": "Krompir za salatu 1.5kg",
+    "image": "https://static.maxi.rs/medias/sys_master/hb8/h26/9127176863774.png?buildNumber=db7e1af0a08b870381b882eed0e8a721808cd1978d3b653c44d7e3fbb561b918&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 6801,
+    "name": "Dinja Honey Dew ",
+    "image": "https://static.maxi.rs/medias/sys_master/h35/h6e/9126980288542.png?buildNumber=db7e1af0a08b870381b882eed0e8a721808cd1978d3b653c44d7e3fbb561b918&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 6807,
+    "name": "Salata Puterica 1 komad",
+    "image": "https://static.maxi.rs/medias/sys_master/h3e/h12/9127765540894.png?buildNumber=db7e1af0a08b870381b882eed0e8a721808cd1978d3b653c44d7e3fbb561b918&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 7043,
+    "name": "Sladoled badem 3x120ml",
+    "image": "https://static.maxi.rs/medias/sys_master/h0b/h84/9128255062046.png?buildNumber=db7e1af0a08b870381b882eed0e8a721808cd1978d3b653c44d7e3fbb561b918&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 7333,
+    "name": "Smrznuta lignja Patagonika ociscena 400g",
+    "image": "https://static.maxi.rs/medias/sys_master/h13/h1d/9127685062686.png?buildNumber=db7e1af0a08b870381b882eed0e8a721808cd1978d3b653c44d7e3fbb561b918&imwidth=320&imdensity=2",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 9171,
+    "name": "Štrudla sa orasima 110g",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2025%2F11%2Fstrudla-as-kikindska-sa-orasima-110g-690c99b225488.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 9173,
+    "name": "Štrudla sa makom 110g",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F09%2Ftrivit-strudla-sa-makom-110g-66efef327c3fb.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 9176,
+    "name": "Štrudla sa makom 500g",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2024%2F09%2Fas-strudla-sa-makom-500g-66efefe1050aa.png&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 9180,
+    "name": "Štrudla sa orasima 500g",
+    "image": "https://www.cenoteka.rs/_next/image/?url=https%3A%2F%2Fapi.cenoteka.rs%2Fuploads%2Fcache%2Fproduct_small%2Fuploads%2F2025%2F11%2Fstrudla-as-kikindska-sa-orasima-500g-690c995f65f36.jpeg&w=640&q=75",
+    "error": "Image download failed: 404 Not Found"
+  },
+  {
+    "id": 16616,
+    "name": "sitan sir 1kg",
+    "image": "http://cdn.dis.rs/shared/images/articles/065000/065635.jpg",
+    "error": "Image download failed: 404 Not Found"
+  }
+]
