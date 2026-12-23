@@ -94,9 +94,11 @@ const SCRAPER_STEPS: Array<{
   args: string[];
 }> = [
   {
+    // Od 18.12.2026 online.idea.rs odbija zahteve sa servera ("Request Rejected"), pa se
+    // cene uzimaju iz zvanicnog cenovnika (data.gov.rs). Stari scraper: runIdeaCompleteScrape.ts
     store: "Idea",
     command: "npx",
-    args: ["ts-node", "runIdeaCompleteScrape.ts"],
+    args: ["ts-node", "--transpile-only", "scrapers/ideaPriceListSync.ts", "--write"],
   },
   {
     store: "Maxi",
