@@ -10,7 +10,8 @@
  *   - nas proizvod -> bar-kod (ProductBarcode, pa po imenu)
  *   - upis u Product: price (snizena ako akcija vazi danas, inace redovna), priceBeforeDiscount,
  *     offerEndsOn, lastSeenAt, isAvailable = true, consecutiveMissingDays = 0
- *   - Idea proizvodi kojih nema u cenovniku 14+ dana se sakrivaju (kao kod scrapera)
+ *   - Idea proizvodi kojih nema u cenovniku 3+ dana se sakrivaju (cenovnik je potpun: nema ga = ne prodaje se)
+ *   - Proizvod kojeg nema u cenovniku, a akcija mu je istekla: vraca se redovna cena (bez stare akcije)
  *   - NOVI Idea proizvodi (svake noci): samo oni koje vec poredimo u drugom lancu. Bar-kod iz
  *     cenovnika postoji kod proizvoda drugog lanca i vodi na tacno jedan StandardizedProduct ->
  *     novi Idea red u Product, odmah povezan sa njim (bez admina). Retki proizvodi se ne dodaju.
@@ -35,7 +36,7 @@ const MAX_LIST_AGE_DAYS = 2;
 const MIN_MATCHED = 3000;
 const MAX_BIG_CHANGE_SHARE = 0.1; // vise od 10% spojenih sa promenom > 50% -> ne upisuj nista
 const MAX_ITEM_RATIO = 3; // pojedinacna cena 3x veca/manja -> verovatno druga jedinica, preskoci
-const HIDE_AFTER_DAYS = 14;
+const HIDE_AFTER_DAYS = 3;
 const MAX_NEW_PER_RUN = 2000; // prvi put ~1.100, posle samo novi
 const BATCH = 400;
 
@@ -93,6 +94,7 @@ export type IdeaPriceListResult = {
   changed: number;
   restored: number;
   hidden: number;
+  expiredOffers: number;
   newBarcodes: number;
   added: number;
   written: boolean;
@@ -385,6 +387,7 @@ export async function runIdeaPriceListSync(opts: { write: boolean }): Promise<Id
     changed: 0,
     restored: 0,
     hidden: 0,
+    expiredOffers: 0,
     newBarcodes: 0,
     added: 0,
     written: false,
@@ -424,6 +427,14 @@ export async function runIdeaPriceListSync(opts: { write: boolean }): Promise<Id
     SELECT count(*)::bigint AS count FROM "Product" p
     WHERE p.store = ${STORE} AND p."isAvailable" = true AND p."lastSeenAt" < ${cutoff}
       AND NOT (p.id = ANY(${plan.seen}::int[]))`;
+  // Nema ga u cenovniku, a akcija je istekla: ostala bi stara akcijska cena (Idea izgleda jeftinije).
+  const [{ count: expiredOffers }] = await prisma.$queryRaw<Array<{ count: bigint }>>`
+    SELECT count(*)::bigint AS count FROM "Product" p
+    WHERE p.store = ${STORE} AND p."isAvailable" = true AND p."priceBeforeDiscount" IS NOT NULL
+      AND p."offerEndsOn" ~ '^[0-9]{2}[.][0-9]{2}[.][0-9]{4}$'
+      AND to_date(p."offerEndsOn", 'DD.MM.YYYY') < ${today}::date
+      AND NOT (p.id = ANY(${plan.seen}::int[]))
+      AND NOT EXISTS (SELECT 1 FROM "ManualPromoApplied" m WHERE m."productId" = p.id)`;
 
   // Novi: bar-kodovi iz cenovnika kojih nema kod Idea proizvoda, a ima ih kod drugog lanca.
   const ideaBarcodes = new Set(products.flatMap((p) => (p.barcodes ?? []).map(cleanBarcode)));
@@ -449,6 +460,7 @@ export async function runIdeaPriceListSync(opts: { write: boolean }): Promise<Id
     changed: plan.updates.length,
     restored: plan.restored.length,
     hidden: Number(toHide),
+    expiredOffers: Number(expiredOffers),
     newBarcodes: plan.newBarcodes.length,
     added: added.length,
   };
@@ -456,6 +468,7 @@ export async function runIdeaPriceListSync(opts: { write: boolean }): Promise<Id
     `[IDEA-CSV] Cenovnik ${listDate}: ${rows.length} redova, ${products.length} nasih proizvoda, ` +
       `${matched} spojeno, ${plan.onSale} na akciji, ${plan.updates.length} cena se menja, ` +
       `${plan.restored.length} ponovo vidljivo, ${summary.hidden} za sakrivanje (${HIDE_AFTER_DAYS}+ dana nema), ` +
+      `${summary.expiredOffers} isteklih akcija van cenovnika, ` +
       `${plan.newBarcodes.length} novih bar-kodova, ${plan.bigChanges} promena >50%, ${plan.unitSkipped} preskoceno (jedinica), ` +
       `${added.length} novih Idea proizvoda (vec ih poredimo u drugom lancu)`,
   );
@@ -514,7 +527,20 @@ export async function runIdeaPriceListSync(opts: { write: boolean }): Promise<Id
       WHERE store = ${STORE} AND id = ANY(${ids}::int[])`;
   }
 
-  // Nema ga u cenovniku 14+ dana: sakrij (scraper je radio isto).
+  // Van cenovnika sa isteklom akcijom: redovna cena umesto stare akcijske.
+  await prisma.$executeRaw`
+    UPDATE "Product" p SET
+      price = to_char(p."priceBeforeDiscount", 'FM999999990.00') || ' RSD',
+      "priceBeforeDiscount" = NULL,
+      "offerEndsOn" = NULL,
+      "updatedAt" = now()
+    WHERE p.store = ${STORE} AND p."isAvailable" = true AND p."priceBeforeDiscount" IS NOT NULL
+      AND p."offerEndsOn" ~ '^[0-9]{2}[.][0-9]{2}[.][0-9]{4}$'
+      AND to_date(p."offerEndsOn", 'DD.MM.YYYY') < ${today}::date
+      AND NOT (p.id = ANY(${[...seenSet]}::int[]))
+      AND NOT EXISTS (SELECT 1 FROM "ManualPromoApplied" m WHERE m."productId" = p.id)`;
+
+  // Nema ga u cenovniku 3+ dana: sakrij.
   await prisma.$executeRaw`
     UPDATE "Product" SET "isAvailable" = false
     WHERE store = ${STORE} AND "isAvailable" = true AND "lastSeenAt" < ${cutoff}
